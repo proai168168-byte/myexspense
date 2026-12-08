@@ -1,0 +1,4157 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>កម្មវិធីតាមដានចំណូលចំណាយ & ទិញលក់</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bayon&family=Moul&family=Kantumruy+Pro:wght@400;500;700&display=swap');
+        
+        :root {
+            --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            --btn-blue-gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            --wife-gradient: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+            --salary-gradient: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+            --trade-gradient: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+            --repair-gradient: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);
+            --alert-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            --bg-body: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.94);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-glass: rgba(255, 255, 255, 0.3);
+            --income-color: #059669;
+            --expense-color: #e11d48;
+            --accent-color: #2563eb;
+        }
+
+        body {
+            font-family: 'Kantumruy Pro', sans-serif;
+            background-color: var(--bg-body);
+            background-image: 
+                linear-gradient(rgba(248, 250, 252, 0.85), rgba(248, 250, 252, 0.85)),
+                url('https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=1600&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            margin: 0;
+            padding: 16px 8px;
+        }
+
+        .letterhead {
+            width: 95%;
+            max-width: 880px;
+            margin: 0 auto 20px auto;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 16px 24px;
+            border-radius: 20px;
+            text-align: center;
+            box-sizing: border-box;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .letterhead p { margin: 6px 0; font-size: 14px; opacity: 0.95; }
+        .contact-links a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 4px 12px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-top: 4px;
+            transition: all 0.2s ease;
+        }
+        .contact-links a:hover { background: rgba(255, 255, 255, 0.25); text-decoration: underline; }
+
+        .container {
+            width: 95%;
+            max-width: 880px;
+            margin: 10px auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--border-glass);
+            padding: 24px;
+            border-radius: 24px;
+            box-sizing: border-box;
+            box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            font-family: 'Moul', cursive;
+            color: #1e3a6a;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        h3 {
+            font-family: 'Bayon', cursive;
+            color: #1e293b;
+            border-bottom: 2px solid #cbd5e1;
+            padding-bottom: 8px;
+            margin-top: 24px;
+            font-size: 18px;
+        }
+
+        .role-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background: #e2e8f0;
+            padding: 6px;
+            border-radius: 16px;
+            margin-bottom: 22px;
+        }
+        .role-tab-btn {
+            padding: 12px 10px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            background: transparent;
+            color: #475569;
+            transition: all 0.25s ease;
+        }
+        .role-tab-btn.active-daily {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+        }
+        .role-tab-btn.active-trade {
+            background: var(--trade-gradient);
+            color: white;
+            box-shadow: 0 4px 10px rgba(109, 40, 217, 0.3);
+        }
+
+        .wife-low-alert-banner {
+            display: none;
+            background: #fff1f2;
+            border: 2px solid #e11d48;
+            color: #9f1239;
+            padding: 12px 14px;
+            border-radius: 14px;
+            margin-bottom: 14px;
+            font-size: 13.5px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .editing-banner {
+            display: none;
+            background: #eff6ff;
+            border: 1.5px solid #3b82f6;
+            color: #1e3a8a;
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            font-size: 13.5px;
+            font-weight: 700;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .cancel-edit-btn {
+            background: #e2e8f0;
+            color: #0f172a;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .cancel-edit-btn:hover { background: #cbd5e1; }
+
+        .saved-lookup-box {
+            background: #f5f3ff;
+            border: 1.5px solid #c4b5fd;
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+        }
+        .saved-lookup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .quick-modal-open-btn {
+            background: #6d28d9;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .quick-modal-open-btn:hover { background: #5b21b6; }
+
+        .form-group { margin-bottom: 14px; }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+        @media (max-width: 650px) {
+            .row-2, .row-3 { grid-template-columns: 1fr; }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            box-sizing: border-box;
+            font-size: 14.5px;
+            font-family: 'Kantumruy Pro', sans-serif;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--text-main);
+        }
+
+        input[type="file"] {
+            padding: 7px;
+            font-size: 13px;
+            background: #ffffff;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+            background: #ffffff;
+        }
+
+        .supplier-pay-box {
+            background: #fff7ed;
+            border: 1.5px solid #fdba74;
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-top: 8px;
+            margin-bottom: 14px;
+        }
+        .supplier-pay-header {
+            font-weight: 700;
+            color: #c2410c;
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .qty-step-btn {
+            width: 38px;
+            height: 40px;
+            border: 1.5px solid #cbd5e1;
+            background: #f1f5f9;
+            color: #0f172a;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .qty-step-btn:hover { background: #e2e8f0; }
+        .qty-control input { text-align: center; font-weight: 700; }
+
+        .buyer-section-box {
+            background: #faf5ff;
+            border: 1.5px solid #d8b4fe;
+            border-radius: 16px;
+            padding: 16px;
+            margin-top: 10px;
+            margin-bottom: 14px;
+        }
+        .buyer-section-title {
+            font-weight: 700;
+            color: #6d28d9;
+            font-size: 14.5px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .stock-counter-bar {
+            background: #ffffff;
+            border: 1px solid #e9d5ff;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .buyer-lots-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+            background: #f3e8ff;
+            padding: 8px 12px;
+            border-radius: 10px;
+        }
+        .show-all-buyers-btn {
+            background: #ffffff;
+            color: #5b21b6;
+            border: 1.5px solid #8b5cf6;
+            border-radius: 8px;
+            padding: 5px 12px;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .show-all-buyers-btn:hover { background: #ede9fe; }
+
+        .buyer-lot-card {
+            background: #ffffff;
+            border: 1.5px solid #e9d5ff;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+        .buyer-lot-pay-strip {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 8px;
+        }
+        .add-lot-btn {
+            background: #ede9fe;
+            color: #5b21b6;
+            border: 1.5px dashed #8b5cf6;
+            border-radius: 12px;
+            padding: 9px 14px;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 4px;
+        }
+        .add-lot-btn:hover { background: #ddd6fe; }
+
+        .upload-preview-img {
+            max-width: 120px;
+            max-height: 90px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            margin-top: 6px;
+            object-fit: cover;
+            display: none;
+        }
+        .thumb-img {
+            width: 46px;
+            height: 36px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            cursor: pointer;
+            vertical-align: middle;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+        }
+        .checkbox-group input { width: 18px; height: 18px; cursor: pointer; accent-color: var(--accent-color); }
+
+        button.action-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 10px -2px rgba(37, 99, 235, 0.3);
+            transition: all 0.3s ease;
+            margin-top: 8px;
+        }
+        button.action-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+        button.trade-save-btn { background: var(--trade-gradient); box-shadow: 0 5px 10px -2px rgba(109, 40, 217, 0.3); }
+        button.repair-save-btn { background: var(--repair-gradient); box-shadow: 0 5px 10px -2px rgba(3, 105, 161, 0.3); }
+
+        button.alert-toggle-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--alert-gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(217, 119, 6, 0.25);
+            transition: all 0.2s ease;
+            margin-top: 14px;
+        }
+        button.alert-toggle-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+        .trade-alert-panel {
+            display: none;
+            background: #fffbeb;
+            border: 2px solid #f59e0b;
+            border-radius: 16px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+        .alert-item {
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            font-size: 13.5px;
+            background: #ffffff;
+            border-left: 4px solid #3b82f6;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+        .alert-item.alert-profit { border-left-color: #059669; }
+        .alert-item.alert-loss { border-left-color: #e11d48; background: #fff1f2; }
+        .alert-item.alert-stock { border-left-color: #d97706; }
+
+        .modal-repair-box {
+            background: #f0f9ff;
+            border: 1.5px solid #7dd3fc;
+            border-radius: 14px;
+            padding: 14px;
+            margin-top: 14px;
+        }
+
+        .dots-btn {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 4px 9px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #1e293b;
+            line-height: 1;
+        }
+        .dots-btn:hover { background: #e2e8f0; }
+        .dots-menu {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+            min-width: 210px;
+            padding: 6px;
+        }
+        .dots-menu button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: #0f172a;
+            cursor: pointer;
+        }
+        .dots-menu button:hover { background: #f1f5f9; }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        .modal-card {
+            background: #ffffff;
+            border-radius: 20px;
+            max-width: 680px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 22px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        .auth-box {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #cbd5e1;
+            padding: 24px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+        .auth-switch { text-align: center; margin-top: 15px; font-size: 14px; }
+        .auth-switch a { color: var(--accent-color); cursor: pointer; text-decoration: none; font-weight: 600; margin: 0 5px; }
+
+        .report-box {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid #cbd5e1;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 24px;
+        }
+
+        .filter-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+            align-items: end;
+            margin-bottom: 15px;
+        }
+
+        .control-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+        .secondary-btn {
+            flex: 1;
+            min-width: 160px;
+            padding: 12px;
+            background: var(--btn-blue-gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .secondary-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+        .print-btn { background: #ea580c !important; color: white !important; }
+        .tg-send-btn { background: linear-gradient(135deg, #0088cc 0%, #006699 100%) !important; color: white !important; }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .summary-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        @media (min-width: 600px) {
+            .summary-grid-4 { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .summary-card {
+            padding: 14px 8px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 5px 10px -3px rgba(0,0,0,0.1);
+        }
+        .income-box { background: linear-gradient(135deg, #10b981, #047857); }
+        .expense-box { background: linear-gradient(135deg, #f43f5e, #be123c); }
+        .balance-box { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .wife-box { background: var(--wife-gradient); }
+        .salary-box { background: var(--salary-gradient); }
+        .cost-box { background: linear-gradient(135deg, #f59e0b, #b45309); }
+
+        .summary-card div { font-size: 12px; opacity: 0.95; margin-bottom: 4px; font-weight: 600; }
+        .summary-card p { font-size: 16px; font-weight: 700; margin: 3px 0; }
+        
+        .table-wrapper { overflow-x: auto; margin-top: 12px; }
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+            font-size: 13px;
+        }
+        th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f1f5f9; color: #334155; font-weight: 700; white-space: nowrap; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background: #f8fafc; }
+        
+        .badge {
+            padding: 3px 7px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-block;
+        }
+        .badge-wife { background: #fce7f3; color: #be185d; }
+        .badge-salary { background: #ccfbf1; color: #0f766e; }
+        .badge-car { background: #ede9fe; color: #5b21b6; }
+        .badge-item { background: #e0f2fe; color: #0369a1; }
+        .badge-stock { background: #fef3c7; color: #b45309; }
+        .badge-packing { background: #ffedd5; color: #c2410c; }
+        .badge-sent { background: #dcfce7; color: #15803d; }
+        .badge-unpaid { background: #fee2e2; color: #b91c1c; }
+        .badge-paid { background: #dcfce7; color: #15803d; }
+        .badge-auto { background: #f1f5f9; color: #475569; font-size: 10px; }
+
+        .btn-action-group { display: flex; gap: 5px; align-items: center; }
+        .delete-btn, .edit-btn, .mini-del-btn {
+            color: white;
+            border: none;
+            padding: 5px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-family: 'Kantumruy Pro', sans-serif;
+        }
+        .delete-btn, .mini-del-btn { background-color: #f43f5e; }
+        .mini-del-btn { padding: 3px 7px; font-size: 11px; }
+        .edit-btn { background-color: #3b82f6; }
+        .empty-row { text-align: center; color: var(--text-muted); padding: 24px; }
+
+        .profit-preview-box {
+            background: #f5f3ff;
+            border: 1.5px solid #c4b5fd;
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            font-weight: 700;
+            color: #5b21b6;
+        }
+
+        .paywall-box {
+            background: rgba(254, 243, 199, 0.95);
+            border: 2px dashed #d97706;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        #openTgSettingBtn {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 9998;
+            padding: 11px 16px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #0088cc 0%, #006699 100%);
+            color: #ffffff;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(0, 136, 204, 0.35);
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+        #openTgSettingBtn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+        }
+    </style>
+</head>
+<body>
+
+<div class="letterhead">
+    <p>លេខទំនាក់ទំនង៖ 096 6666 011 / 085 5555 10</p>
+    <div class="contact-links">
+        <p>មានបញ្ហា ឬចម្ងល់ផ្សេងៗ អាចទំនាក់ទំនងមកកាន់៖ 
+            <a href="https://t.me/seakvathanak" target="_blank">ឆាតតាម Telegram (ចុចទីនេះ)</a>
+        </p>
+    </div>
+    <p style="font-size: 12px; margin-top: 10px; opacity: 0.75;">រក្សាសិទ្ធិដោយ សៀក ញ៉ក់</p>
+</div>
+
+<div class="container">
+    <h2>កម្មវិធីតាមដានចំណូលចំណាយ</h2>
+    
+    <!-- Auth Section -->
+    <div class="auth-box" id="authBox" style="display: none;">
+        <h3 id="authTitle" style="text-align: center; border:none;">ចូលគណនី</h3>
+        <div class="form-group">
+            <label>អ៊ីមែល៖</label>
+            <input type="email" id="userEmail" placeholder="your@example.com">
+        </div>
+        <div class="form-group">
+            <label>លេខសម្ងាត់៖</label>
+            <input type="password" id="userPassword" placeholder="••••••••">
+        </div>
+        <div class="checkbox-group">
+            <input type="checkbox" id="rememberMe" checked>
+            <label for="rememberMe" style="margin-bottom: 0; cursor: pointer;">ចងចាំការចូលគណនីនេះ</label>
+        </div>
+        <button class="action-btn" id="authMainBtn" onclick="handleAuthAction()">ចូល</button>
+        <div class="auth-switch">
+            <span id="authSwitchText">មិនទាន់មានគណនី?</span> <a onclick="toggleAuthMode()" id="authSwitchLink">ចុះឈ្មោះ</a>
+            <div style="margin-top: 15px;">
+                <a id="resetPassToggle" onclick="showAuthSubSection('resetPasswordBox')" style="color: #ea580c; cursor: pointer;">ភ្លេចពាក្យសម្ងាត់?</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reset Password Section -->
+    <div class="auth-box" id="resetPasswordBox" style="display: none;">
+        <h3 style="text-align: center; border:none;">កំណត់លេខសម្ងាត់ថ្មី</h3>
+        <p style="text-align: center; font-size: 14px; color: var(--text-muted);">សូមបញ្ចូលអ៊ីមែលរបស់អ្នកដើម្បីទទួលតំណភ្ជាប់កំណត់លេខសម្ងាត់។</p>
+        <div class="form-group" style="margin-top: 20px;">
+            <label>អ៊ីមែល៖</label>
+            <input type="email" id="resetEmail" placeholder="your@example.com">
+        </div>
+        <button class="action-btn" onclick="sendPasswordReset()">ផ្ញើតំណភ្ជាប់</button>
+        <div class="auth-switch">
+            <a onclick="showAuthSubSection('authBox')">ត្រឡប់ទៅការចូលគណនី</a>
+        </div>
+    </div>
+
+    <!-- Change Password Section -->
+    <div class="auth-box" id="changePasswordBox" style="display: none;">
+        <h3 style="text-align: center; border:none;">ប្តូរលេខសម្ងាត់</h3>
+        <div class="form-group">
+            <label>លេខសម្ងាត់ចាស់៖</label>
+            <input type="password" id="oldPassword" placeholder="••••••••">
+        </div>
+        <div class="form-group">
+            <label>លេខសម្ងាត់ថ្មី៖</label>
+            <input type="password" id="newPassword" placeholder="••••••••">
+        </div>
+        <div class="form-group">
+            <label>បញ្ជាក់លេខសម្ងាត់ថ្មី៖</label>
+            <input type="password" id="confirmNewPassword" placeholder="••••••••">
+        </div>
+        <button class="action-btn" onclick="changePassword()">រក្សាទុកលេខសម្ងាត់ថ្មី</button>
+        <div class="auth-switch" style="margin-top: 15px;">
+            <a onclick="showAuthSubSection('appContent')">ត្រឡប់ទៅកម្មវិធីវិញ</a>
+        </div>
+    </div>
+
+    <!-- Paywall Section -->
+    <div class="paywall-box" id="paywallBox">
+        <h3>គណនីរបស់អ្នកបានផុតកំណត់!</h3>
+        <p>រយៈពេលសាកល្បង ៣០ ថ្ងៃរបស់អ្នកបានបញ្ចប់។ សូមស្កេន QR Code ខាងក្រោមដើម្បីបង់ប្រាក់បន្ត៖</p>
+        <div style="margin: 20px 0;">
+            <img src="YOUR_QR_CODE_IMAGE_URL_HERE" alt="ABA KHQR Payment" style="max-width: 200px; border-radius: 12px; border: 3px solid #d97706;">
+        </div>
+        <p style="font-size: 13px; color: var(--text-muted);">បន្ទាប់ពីស្កេនបង់ប្រាក់រួច សូមរង់ចាំ Admin ធ្វើការអនុញ្ញាត ឬទាក់ទងមក <a href="https://t.me/seakvathanak" target="_blank" style="color: #b45309; font-weight: bold;">Telegram</a> ផ្ទាល់។</p>
+        <div style="margin-top: 15px;"><button onclick="logoutUser()" style="background:#ea580c; color:white; border:none; padding: 10px 20px; border-radius: 12px; cursor:pointer; font-weight: 600;">ចាកចេញ</button></div>
+    </div>
+
+    <!-- Main App Content -->
+    <div id="appContent" style="display: none;">
+        <!-- User Header -->
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; background: rgba(255, 255, 255, 0.95); padding: 14px; border-radius: 16px; border: 1px solid #cbd5e1;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <div style="font-size: 14px;">គណនី៖ <span id="displayUserEmail" style="font-weight: 700; color: var(--accent-color);"></span> <span id="displayUserRoleBadge" class="badge badge-auto" style="margin-left:6px;"></span></div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <button type="button" onclick="openTgSettingModal()" style="padding: 6px 12px; cursor: pointer; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; border-radius: 8px; font-weight: 700; font-size: 13px; font-family: 'Kantumruy Pro', sans-serif;">⚙️ ភ្ជាប់ Telegram</button>
+                    <button onclick="logoutUser()" style="padding: 6px 12px; cursor: pointer; background: #ffe4e6; color: #e11d48; border: 1px solid #fecdd3; border-radius: 8px; font-weight: 600; font-size: 13px;">ចាកចេញ</button>
+                </div>
+            </div>
+            <button class="secondary-btn" onclick="showAuthSubSection('changePasswordBox')" style="background: var(--primary-gradient); padding: 8px; font-size: 13px;">ប្តូរលេខសម្ងាត់ផ្ទាល់ខ្លួន</button>
+        </div>
+
+        <!-- ROLE / MODE TABS -->
+        <div class="role-tabs">
+            <button id="tabDailyBtn" class="role-tab-btn active-daily" onclick="switchRole('daily')">
+                📅 ចំណូលចំណាយប្រចាំថ្ងៃ
+            </button>
+            <button id="tabTradeBtn" class="role-tab-btn" onclick="switchRole('trade')">
+                🚗 ទិញលក់ឡាន & ទំនិញផ្សេងៗ
+            </button>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- MODE 1: DAILY INCOME & EXPENSE + WIFE ALLOWANCE & SALARY  -->
+        <!-- ========================================================= -->
+        <div id="dailyRoleSection">
+            <div class="wife-low-alert-banner" id="wifeLowAlertBanner"></div>
+
+            <div class="editing-banner" id="dailyEditingBanner">
+                <span id="dailyEditingLabel">កំពុងកែប្រតិបត្តិការ...</span>
+                <button type="button" class="cancel-edit-btn" onclick="cancelDailyEdit()">✕ បោះបង់ការកែ</button>
+            </div>
+
+            <div class="form-group">
+                <label>កាលបរិច្ឆេទចាប់ផ្តើម៖</label>
+                <input type="date" id="date">
+            </div>
+            <div class="row-2">
+                <div class="form-group">
+                    <label id="dailyTypeLabel">ប្រភេទប្រតិបត្តិការ៖</label>
+                    <select id="type" onchange="handleTypeChange()"></select>
+                </div>
+                <div class="form-group">
+                    <label>រូបិយប័ណ្ណ៖</label>
+                    <select id="currency">
+                        <option value="USD">ដុល្លារ ($)</option>
+                        <option value="KHR">រៀល (៛)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group" id="wifeExpenseSourceGroup" style="display: none; background: #fdf2f8; border: 1.5px solid #f472b6; padding: 12px; border-radius: 14px;">
+                <label style="color: #be185d; font-weight: 700;">💳 ជ្រើសរើសទាញយកលុយចំណាយពីប្រភពណា៖</label>
+                <select id="wifeExpenseSource" onchange="handleWifeExpenseSourceChange()">
+                    <option value="husband_money">💖 ទាញយកពីលុយដែលប្តីបាញ់ឱ្យ (កាត់ពីលុយប្តីឱ្យ)</option>
+                    <option value="wife_salary">💼 ទាញយកពីប្រាក់ខែរបស់ខ្ញុំ (កាត់ពីប្រាក់ខែ)</option>
+                </select>
+                <div id="wifeSourceBalanceHint" style="font-size: 12.5px; font-weight: 700; color: #831843; margin-top: 6px;"></div>
+            </div>
+
+            <div class="form-group">
+                <label>ការរៀបរាប់ / កំណត់ចំណាំ (Note)៖</label>
+                <input type="text" id="description" placeholder="ឧទាហរណ៍ ថ្លៃម្ហូប, ប្រាក់ខែ, ឱ្យលុយប្រពន្ធ" list="descriptionSuggestions">
+                <datalist id="descriptionSuggestions"></datalist>
+            </div>
+            <div class="form-group">
+                <div class="row-3">
+                    <div>
+                        <label>ទឹកប្រាក់ (ក្នុង ១ ថ្ងៃ)៖</label>
+                        <input type="number" id="dailyAmount" step="any" placeholder="100">
+                    </div>
+                    <div>
+                        <label>កំណត់កាលកំណត់៖</label>
+                        <select id="durationSelect" onchange="applyDurationPreset()">
+                            <option value="custom">កំណត់ដោយខ្លួនឯង</option>
+                            <option value="1">១ ថ្ងៃ</option>
+                            <option value="20">២០ ថ្ងៃ</option>
+                            <option value="30">១ ខែ (៣០ ថ្ងៃ)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>ចំនួនថ្ងៃ៖</label>
+                        <input type="number" id="days" value="1" min="1">
+                    </div>
+                </div>
+            </div>
+            <button class="action-btn" id="dailySaveBtn" onclick="addTransaction()">រក្សាទុកប្រតិបត្តិការ</button>
+
+            <div class="report-box" id="dailyReportPrintableArea">
+                <h3>របាយការណ៍ប្រចាំខែ (<span id="reportTitle">ខែបច្ចុប្បន្ន</span>)</h3>
+                <div class="filter-row">
+                    <div>
+                        <label>ជ្រើសរើសខែឆ្នាំ៖</label>
+                        <input type="month" id="filterMonth" onchange="renderTransactions()">
+                    </div>
+                    <div>
+                        <button class="secondary-btn" onclick="showAllMonths()">បង្ហាញទាំងអស់</button>
+                    </div>
+                </div>
+
+                <div class="summary-grid-4" id="adminDailySummaryGrid">
+                    <div class="summary-card income-box">
+                        <div>ចំណូលសរុប</div>
+                        <p>$<span id="totalIncomeUSD">0.00</span></p>
+                        <p><span id="totalIncomeKHR">0</span> ៛</p>
+                    </div>
+                    <div class="summary-card expense-box">
+                        <div>ចំណាយសរុប (ឱ្យប្រពន្ធ)</div>
+                        <p>$<span id="totalExpenseUSD">0.00</span></p>
+                        <p><span id="totalExpenseKHR">0</span> ៛</p>
+                    </div>
+                    <div class="summary-card wife-box">
+                        <div>💖 ឱ្យលុយប្រពន្ធ</div>
+                        <p>$<span id="totalWifeUSD">0.00</span></p>
+                        <p><span id="totalWifeKHR">0</span> ៛</p>
+                    </div>
+                    <div class="summary-card balance-box">
+                        <div>នៅសល់លុយសុទ្ធ</div>
+                        <p>$<span id="balanceUSD">0.00</span></p>
+                        <p><span id="balanceKHR">0</span> ៛</p>
+                    </div>
+                </div>
+
+                <div class="summary-grid" id="wifeDailySummaryGrid" style="display: none;">
+                    <div class="summary-card wife-box">
+                        <div>💖 លុយប្តីឱ្យ (សល់)</div>
+                        <p>$<span id="wifeHusbandRemUSD">0.00</span></p>
+                        <p><span id="wifeHusbandRemKHR">0</span> ៛</p>
+                    </div>
+                    <div class="summary-card salary-box">
+                        <div>💼 ប្រាក់ខែប្រពន្ធ (សល់)</div>
+                        <p>$<span id="wifeSalaryRemUSD">0.00</span></p>
+                        <p><span id="wifeSalaryRemKHR">0</span> ៛</p>
+                    </div>
+                    <div class="summary-card expense-box">
+                        <div>ចំណាយសរុបរបស់ប្រពន្ធ</div>
+                        <p>$<span id="wifeSpentTotalUSD">0.00</span></p>
+                        <p><span id="wifeSpentTotalKHR">0</span> ៛</p>
+                    </div>
+                </div>
+
+                <div class="control-btns">
+                    <button class="secondary-btn tg-send-btn" onclick="manualSendDailyAndMonthlyTelegram()">📨 បាញ់របាយការណ៍ថ្ងៃនេះ & ខែនេះទៅ Telegram</button>
+                    <button class="secondary-btn" id="toggleTableBtn" onclick="toggleTransactionTable()">បង្ហាញប្រវត្តិប្រតិបត្តិការ</button>
+                    <button class="secondary-btn print-btn" onclick="saveFullDailyAndHistoryPdf()">📄 Save ជា PDF (របាយការណ៍ & ប្រវត្តិប្រចាំថ្ងៃ)</button>
+                </div>
+            </div>
+
+            <!-- ADMIN VIEW: WIFE INCOME / SALARY / EXPENSE REPORT -->
+            <div class="report-box" id="adminWifeReportBox" style="display: none; border-color: #f472b6; background: #fdf2f8;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <h3 style="margin: 0; border: none; color: #be185d;">💖 របាយការណ៍លុយប្តីឱ្យ / ប្រាក់ខែ / ចំណាយរបស់ប្រពន្ធ (<span id="wifeReportMonthTitle">ខែបច្ចុប្បន្ន</span>)</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                        <button type="button" class="wife-quick-btn" style="padding: 8px 14px;" onclick="toggleWifeReportView()">
+                            បង្ហាញ / លាក់ បញ្ជីរបស់ប្រពន្ធ
+                        </button>
+                        <button type="button" class="secondary-btn print-btn" style="flex: 0 0 auto; padding: 8px 14px; font-size: 13px;" onclick="saveWifeReportPdf()">
+                            📄 Save PDF របាយការណ៍ប្រពន្ធ
+                        </button>
+                    </div>
+                </div>
+
+                <div id="wifeReportBody" style="display: none; margin-top: 14px;">
+                    <div class="summary-grid">
+                        <div class="summary-card wife-box">
+                            <div>💖 លុយប្តីឱ្យ (សល់)</div>
+                            <p>$<span id="wifeAdminHubRemUSD">0.00</span></p>
+                            <p><span id="wifeAdminHubRemKHR">0</span> ៛</p>
+                        </div>
+                        <div class="summary-card salary-box">
+                            <div>💼 ប្រាក់ខែប្រពន្ធ (សល់)</div>
+                            <p>$<span id="wifeAdminSalRemUSD">0.00</span></p>
+                            <p><span id="wifeAdminSalRemKHR">0</span> ៛</p>
+                        </div>
+                        <div class="summary-card expense-box">
+                            <div>ប្រពន្ធចំណាយអស់</div>
+                            <p>$<span id="wifeTotalOutUSD">0.00</span></p>
+                            <p><span id="wifeTotalOutKHR">0</span> ៛</p>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>កាលបរិច្ឆេទ</th>
+                                    <th>ប្រភេទ / ប្រភព</th>
+                                    <th>ប្រពន្ធចំណាយ / ទទួល / កំណត់ចំណាំ</th>
+                                    <th>ចំនួនទឹកប្រាក់</th>
+                                    <th>សកម្មភាព</th>
+                                </tr>
+                            </thead>
+                            <tbody id="wifeExpenseList">
+                                <tr class="empty-row"><td colspan="5">មិនទាន់មានទិន្នន័យរបស់ប្រពន្ធទេ។</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="transactionSection" style="display: none; margin-top: 24px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <h3 style="margin: 0; border: none;">ប្រវត្តិចំណូលចំណាយប្រចាំថ្ងៃ</h3>
+                    <button type="button" class="secondary-btn print-btn" style="flex: 0 0 auto; padding: 8px 14px; font-size: 13px;" onclick="saveFullDailyAndHistoryPdf()">
+                        📄 Save ប្រវត្តិប្រចាំថ្ងៃជា PDF
+                    </button>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>កាលបរិច្ឆេទ</th>
+                                <th>ប្រភេទ</th>
+                                <th>ការរៀបរាប់ / កំណត់ចំណាំ</th>
+                                <th>ចំនួនទឹកប្រាក់</th>
+                                <th>សកម្មភាព</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionList">
+                            <tr class="empty-row"><td colspan="5">កំពុងផ្ទុកទិន្នន័យ...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- MODE 2: BUY & SELL CARS + SUPPLIER DEBT + BUYER LOTS      -->
+        <!-- ========================================================= -->
+        <div id="tradeRoleSection" style="display: none;">
+            <h3>១. បញ្ចូលទិញចូល / លក់ចេញ ឡាន និងទំនិញផ្សេងៗ</h3>
+            <div class="row-3">
+                <div class="form-group">
+                    <label>ជ្រើសរើសប្រភេទ៖</label>
+                    <select id="tradeCategory" onchange="handleTradeCategoryChange()">
+                        <option value="car">🚗 ឡាន (រថយន្ត)</option>
+                        <option value="item">📦 ទំនិញ / របស់ផ្សេងៗ</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>ថ្ងៃទិញចូល៖</label>
+                    <input type="date" id="tradeBuyDate">
+                </div>
+                <div class="form-group">
+                    <label>ថ្ងៃលក់ចេញ (បើលក់រួច)៖</label>
+                    <input type="date" id="tradeSellDate">
+                </div>
+            </div>
+
+            <div class="saved-lookup-box">
+                <div class="saved-lookup-header">
+                    <label id="savedItemsDropdownLabel" style="margin:0; color:#5b21b6; font-weight:700; font-size:13.5px;">
+                        🚗 ជ្រើសរើសមុខទំនិញឡានដែលបានបញ្ចូលរួច (លោតតែមុខទំនិញឡាន)៖
+                    </label>
+                    <button type="button" class="quick-modal-open-btn" id="openSelectedItemModalBtn" onclick="openSelectedSavedTradeModal()" style="display:none;">
+                        📋 បើកព័ត៌មានលម្អិត / ជួសជុល / PDF
+                    </button>
+                </div>
+                <select id="savedTradeItemSelect" onchange="onSelectSavedTradeItem()">
+                    <option value="">-- ចុចជ្រើសរើសមុខទំនិញដែលបានបញ្ចូលរួច --</option>
+                </select>
+            </div>
+
+            <div class="row-2" id="carExtraSpecsRow">
+                <div class="form-group">
+                    <label>ផ្លាកលេខឡាន៖</label>
+                    <input type="text" id="carPlateNumber" placeholder="ឧទាហរណ៍ ភ្នំពេញ 2CD-1234">
+                </div>
+                <div class="form-group">
+                    <label>ម៉ាកឡាន៖</label>
+                    <input type="text" id="carBrand" placeholder="ឧទាហរណ៍ Toyota Prius, Lexus RX300">
+                </div>
+            </div>
+
+            <div class="row-3">
+                <div class="form-group">
+                    <label>ឈ្មោះឡាន / មុខទំនិញ៖</label>
+                    <input type="text" id="tradeItemName" placeholder="ឧទាហរណ៍ ឡាន Prius 2010, ផ្លាក...">
+                </div>
+                <div class="form-group">
+                    <label>រូបិយប័ណ្ណ៖</label>
+                    <select id="tradeCurrency" onchange="updateSupplierPayUI()">
+                        <option value="USD">ដុល្លារ ($)</option>
+                        <option value="KHR">រៀល (៛)</option>
+                    </select>
+                </div>
+                <div class="form-group" id="itemQtyGroup" style="display: none;">
+                    <label>ចំនួនទិញចូលស្តុក (ប៊ូតុង + / - ឬវាយ)៖</label>
+                    <div class="qty-control">
+                        <button type="button" class="qty-step-btn" onclick="stepItemQty(-1)">-</button>
+                        <input type="number" id="itemQty" value="1" min="1" step="1" oninput="updateStockAndProfitUI()">
+                        <button type="button" class="qty-step-btn" onclick="stepItemQty(1)">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row-3">
+                <div class="form-group">
+                    <label id="buyPriceLabel">តម្លៃទិញចូលឡាន៖</label>
+                    <input type="number" id="buyPrice" step="any" placeholder="0" oninput="updateSupplierPayUI()">
+                </div>
+                <div class="form-group">
+                    <label id="repairCostLabel">ចំណាយជួសជុល/បន្ថែម៖</label>
+                    <input type="number" id="repairCost" step="any" placeholder="0" oninput="updateSupplierPayUI()">
+                </div>
+                <div class="form-group" id="carSellPriceGroup">
+                    <label id="sellPriceLabel">តម្លៃលក់ចេញឡាន៖</label>
+                    <input type="number" id="sellPrice" step="any" placeholder="0" oninput="updateTradeProfitPreview()">
+                </div>
+            </div>
+
+            <div class="supplier-pay-box">
+                <div class="supplier-pay-header">
+                    <span>💳 ជំពាក់ / ទូទាត់លុយអ្នកលក់ (កត់ទុកមើលកុំឱ្យភ្លេច)</span>
+                    <span>សរុបថ្លៃទិញចូល (លុយហោប៉ាវខ្លួនឯង)៖ <strong id="supplierTotalDueDisplay" style="color:#b45309;">$0.00</strong></span>
+                </div>
+                <div class="row-3">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>ស្ថានភាពទូទាត់ / ជំពាក់អ្នកលក់៖</label>
+                        <select id="supplierPayStatus" onchange="handleSupplierPayStatusChange()">
+                            <option value="unpaid">⏳ មិនទាន់ទូទាត់ (ជំពាក់គេ)</option>
+                            <option value="paid">✅ ទូទាត់រួច</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label id="supplierPayAmountLabel">ទឹកប្រាក់ជំពាក់ / ត្រូវទូទាត់៖</label>
+                        <input type="number" id="supplierPayAmount" step="any" placeholder="0" oninput="updateSupplierPayUI()">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>សរុបកត់ទុកមើល៖</label>
+                        <input type="text" id="supplierPaySummaryField" readonly style="background:#fff; font-weight:700; color:#c2410c;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="buyer-section-box">
+                <div class="buyer-section-title">
+                    <span id="buyerBoxHeading">🚗 ព័ត៌មានអ្នកទិញឡាន (លក់ចេញទៅឱ្យ)</span>
+                    <button type="button" id="carBuyerToggleBtn" onclick="toggleCarBuyerFields()" style="background:#6d28d9; color:white; border:none; border-radius:8px; padding:5px 10px; font-size:12px; font-weight:700; cursor:pointer;">
+                        📄 បង្ហាញ / លាក់ ផ្នែក Upload វិក្កយបត្រ & អត្តសញ្ញាណប័ណ្ណអ្នកទិញ
+                    </button>
+                    <button type="button" id="itemBuyerToggleBtn" onclick="toggleItemBuyerSection()" style="display:none; background:#6d28d9; color:white; border:none; border-radius:8px; padding:6px 12px; font-size:12.5px; font-weight:700; cursor:pointer;">
+                        ➕ បង្ហាញ / លាក់ ព័ត៌មានអ្នកទិញទំនិញ
+                    </button>
+                </div>
+
+                <div id="carBuyerFields">
+                    <div class="row-2">
+                        <div class="form-group">
+                            <label>ផ្លាកលេខឡាន (អ្នកទិញ / លក់ចេញ)៖</label>
+                            <input type="text" id="buyerCarPlate" placeholder="ឧទាហរណ៍ ភ្នំពេញ 2CD-1234" oninput="syncCarPlate('buyer')">
+                        </div>
+                        <div class="form-group">
+                            <label>ម៉ាកឡាន (អ្នកទិញ / លក់ចេញ)៖</label>
+                            <input type="text" id="buyerCarBrand" placeholder="ឧទាហរណ៍ Toyota Prius" oninput="syncCarBrand('buyer')">
+                        </div>
+                    </div>
+                    <div class="row-2">
+                        <div class="form-group">
+                            <label>ឈ្មោះអ្នកទិញឡាន៖</label>
+                            <input type="text" id="carBuyerName" placeholder="បញ្ចូលឈ្មោះអ្នកទិញឡាន">
+                        </div>
+                        <div class="form-group">
+                            <label>លេខទូរសព្ទអ្នកទិញឡាន៖</label>
+                            <input type="tel" id="carBuyerPhone" placeholder="ឧទាហរណ៍ 012 345 678">
+                        </div>
+                    </div>
+                    <div class="row-2">
+                        <div class="form-group">
+                            <label>🧾 Upload រូបភាពវិក្កយបត្រលក់ឡាន៖</label>
+                            <input type="file" id="carInvoiceFile" accept="image/*" onchange="handleImageUpload(event, 'invoice')">
+                            <img id="invoicePreviewImg" class="upload-preview-img" alt="វិក្កយបត្រលក់ឡាន">
+                        </div>
+                        <div class="form-group">
+                            <label>🪪 Upload រូបភាពអត្តសញ្ញាណប័ណ្ណអ្នកទិញ៖</label>
+                            <input type="file" id="carBuyerIdFile" accept="image/*" onchange="handleImageUpload(event, 'idcard')">
+                            <img id="idCardPreviewImg" class="upload-preview-img" alt="អត្តសញ្ញាណប័ណ្ណអ្នកទិញ">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="itemBuyerFields" style="display: none;">
+                    <div id="itemBuyerInnerContent" style="display: none;">
+                        <div class="stock-counter-bar">
+                            <span>ទិញចូលស្តុក៖ <span id="stockBoughtDisplay" style="color:#1e293b;">1</span></span>
+                            <span>បានផ្ញើចេញ (កាត់ស្តុក)៖ <span id="stockSentDisplay" style="color:#15803d;">0</span></span>
+                            <span>កំពុងវេចខ្ចប់ (មិនទាន់កាត់)៖ <span id="stockPackingDisplay" style="color:#c2410c;">0</span></span>
+                            <span>ចំនួននៅសល់ពិតប្រាកដ៖ <span id="stockRemainingDisplay" style="color:#2563eb; font-size:14.5px;">1</span></span>
+                        </div>
+
+                        <div class="buyer-lots-toolbar">
+                            <span id="buyerLotsViewStatus" style="font-size:12.5px; font-weight:700; color:#5b21b6;">
+                                កំពុងបង្ហាញអ្នកទិញចុងក្រោយតែ ១ នាក់
+                            </span>
+                            <button type="button" class="show-all-buyers-btn" id="toggleAllBuyersBtn" onclick="toggleShowAllBuyerLots()">
+                                👁️ បង្ហាញអ្នកទិញទាំងអស់ (0)
+                            </button>
+                        </div>
+
+                        <div id="buyerLotsContainer"></div>
+
+                        <button type="button" class="add-lot-btn" onclick="addBuyerLotRow({ status: 'packing', qty: 1, payStatus: 'unpaid' }, true)">
+                            ➕ បន្ថែមអ្នកទិញ / ឡូតិ៍ថ្មី (លោតតែ ១ ថ្មី លាក់អ្នកមុន)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>កំណត់ចំណាំ / Note៖</label>
+                <input type="text" id="tradeNote" placeholder="ឧទាហរណ៍ ជំពាក់លុយគេ ២ថ្ងៃទៀតទូទាត់...">
+            </div>
+
+            <div class="profit-preview-box">
+                <span>ថ្លៃដើម/១ (លុយហោប៉ាវខ្លួនឯង)៖ <span id="previewTotalCost">$0.00</span></span>
+                <span id="previewTargetWrapper">ត្រូវលក់លើសពី៖ <span id="previewTargetSell">$0.00</span> ទើបចំណេញ</span>
+                <span>ចំណេញ (ចូលចំណូល)៖ <span id="previewNetProfit">មិនទាន់លក់</span></span>
+            </div>
+
+            <button class="action-btn trade-save-btn" id="tradeSaveBtn" onclick="saveTradeItem()">រក្សាទុកទិន្នន័យទិញ-លក់</button>
+
+            <button type="button" class="alert-toggle-btn" id="toggleAlertBtn" onclick="toggleTradeAlertPanel()">
+                🔔 មើលរបាយការណ៍ Alert ទិញ-លក់ & ជំពាក់លុយ (ចុចដើម្បីបង្ហាញ / លាក់)
+            </button>
+            <div class="trade-alert-panel" id="tradeAlertPanel">
+                <div style="font-weight: 700; color: #b45309; margin-bottom: 10px; font-size: 15px;">
+                    📢 របាយការណ៍ Alert ស្ថានភាពឡាន ទំនិញ និងជំពាក់លុយ
+                </div>
+                <div id="tradeAlertContent">កំពុងពិនិត្យ...</div>
+            </div>
+
+            <div class="report-box">
+                <h3>របាយការណ៍ទិញ-លក់ (<span id="tradeReportTitle">គ្រប់ខែទាំងអស់</span>)</h3>
+                <div class="filter-row">
+                    <div>
+                        <label>ជ្រើសរើសខែឆ្នាំ៖</label>
+                        <input type="month" id="tradeFilterMonth" onchange="renderTrades()">
+                    </div>
+                    <div>
+                        <button class="secondary-btn" style="background: var(--trade-gradient);" onclick="showAllTradeMonths()">បង្ហាញទាំងអស់</button>
+                    </div>
+                </div>
+
+                <div class="summary-grid">
+                    <div class="summary-card cost-box">
+                        <div>ថ្លៃដើមទិញចូល (លុយហោប៉ាវខ្លួនឯង)</div>
+                        <p>$<span id="tradeTotalCostUSD">0.00</span></p>
+                        <p><span id="tradeTotalCostKHR">0</span> ៛</p>
+                    </div>
+                    <div class="summary-card income-box">
+                        <div>ចំណេញសុទ្ធ (ចូលចំណូល)</div>
+                        <p>$<span id="tradeTotalProfitOnlyUSD">0.00</span></p>
+                        <p><span id="tradeTotalProfitOnlyKHR">0</span> ៛</p>
+                    </div>
+                    <div class="summary-card expense-box">
+                        <div>អ្នកទិញជំពាក់យើង / ជំពាក់គេ</div>
+                        <p>$<span id="tradeTotalDebtUSD">0.00</span></p>
+                        <p><span id="tradeTotalDebtKHR">0</span> ៛</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 24px;">
+                <button type="button" class="secondary-btn" id="toggleTradeTableBtn" style="width:100%; background: var(--trade-gradient); padding: 12px; font-size: 15px;" onclick="toggleTradeTableSection()">
+                    📋 បង្ហាញ / លាក់ បញ្ជីឡាន និងទំនិញផ្សេងៗ
+                </button>
+                <div id="tradeListSection" style="display: none; margin-top: 12px;">
+                    <h3 style="margin-top: 8px;">បញ្ជីឡាន និងទំនិញផ្សេងៗ</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ប្រភេទ</th>
+                                    <th>ផ្លាកលេខ / ម៉ាក / ឈ្មោះ / Note</th>
+                                    <th>អ្នកទិញទំនិញ / របស់ផ្សេងៗ</th>
+                                    <th>ស្ថានភាពទូទាត់អ្នកទិញ & Note</th>
+                                    <th>ថ្លៃដើម / លក់ចេញ</th>
+                                    <th>ចំណេញ (ចូលចំណូល)</th>
+                                    <th>សកម្មភាព</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tradeList">
+                                <tr class="empty-row"><td colspan="7">មិនទាន់មានទិន្នន័យទិញលក់ទេ។</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Floating Telegram Setting Button -->
+<button id="openTgSettingBtn" type="button" onclick="openTgSettingModal()">
+    ⚙️ Telegram Setting
+</button>
+
+<!-- Telegram Setting Modal -->
+<div class="modal-overlay" id="tgSettingModal" onclick="if(event.target===this) closeTgSettingModal()">
+    <div class="modal-card" style="max-width: 440px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #e2e8f0; padding-bottom:10px; margin-bottom:14px;">
+            <h3 style="margin:0; border:none; color:#0369a1;">⚙️ កំណត់ភ្ជាប់ Telegram</h3>
+            <button type="button" onclick="closeTgSettingModal()" style="background:#f1f5f9; border:none; border-radius:8px; padding:6px 10px; cursor:pointer; font-weight:700;">✕</button>
+        </div>
+
+        <div class="form-group">
+            <label>Telegram Bot Token៖</label>
+            <input type="text" id="tgBotTokenInput" placeholder="ឧទាហរណ៍៖ 123456789:ABCdefGHIjklMNOpqrsTUVwxyz">
+        </div>
+
+        <div class="form-group">
+            <label>Telegram Chat ID៖</label>
+            <input type="text" id="tgChatIdInput" placeholder="ឧទាហរណ៍៖ -1001234567890 ឬ 987654321">
+        </div>
+
+        <div id="tgSettingStatus" style="font-size:13px; font-weight:700; min-height:20px; margin-bottom:12px;"></div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="secondary-btn" style="background:#0284c7; min-width:110px;" onclick="testTelegramConnection()">📡 តេស្តផ្ញើ</button>
+            <button type="button" class="secondary-btn" style="background:#059669; min-width:110px;" onclick="saveTelegramSettingFromModal()">💾 រក្សាទុក</button>
+            <button type="button" class="secondary-btn" style="background:#64748b; min-width:90px;" onclick="closeTgSettingModal()">បិទ</button>
+        </div>
+    </div>
+</div>
+
+<!-- Floating Three-Dot Menu -->
+<div class="dots-menu" id="floatingDotsMenu">
+    <button id="menuViewCarInfoBtn">📋 មើលព័ត៌មានឡាន & ជួសជុល & អ្នកទិញ</button>
+    <button id="menuSaveCarPdfBtn">📄 Save ព័ត៌មានឡានជា PDF</button>
+    <button id="menuEditCarBtn">✏️ កែសម្រួល / លក់ចេញ</button>
+</div>
+
+<!-- Car Detail + Repair Log + PDF Export Modal -->
+<div class="modal-overlay" id="carInfoModal" onclick="if(event.target===this) closeCarModal()">
+    <div class="modal-card" id="carInfoModalContent"></div>
+</div>
+
+<!-- Firebase Compat SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyAzZa7Y5RC4nxYEm_s5KDgFoGrSdO-crfI",
+        authDomain: "myexpenseapp-aa3c2.firebaseapp.com",
+        projectId: "myexpenseapp-aa3c2",
+        storageBucket: "myexpenseapp-aa3c2.firebasestorage.app",
+        messagingSenderId: "586842649651",
+        appId: "1:586842649651:web:6fe4694119554b484e1f46",
+        measurementId: "G-QKQL1C190N"
+    };
+
+    /* ================= TELEGRAM BOT CONFIG (SETTING MODAL + LOCALSTORAGE) ================= */
+    const TG_STORAGE_KEY = "APP_TELEGRAM_CONFIG_V1";
+    const TG_MONTHLY_SENT_KEY = "APP_TG_MONTHLY_SENT_V1";
+
+    function loadTelegramConfig() {
+        try {
+            const raw = localStorage.getItem(TG_STORAGE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                return {
+                    botToken: (parsed.botToken || "").trim(),
+                    chatId: (parsed.chatId || "").trim()
+                };
+            }
+        } catch (e) {}
+        return { botToken: "", chatId: "" };
+    }
+
+    function persistTelegramConfig(botToken, chatId) {
+        const cfg = {
+            botToken: (botToken || "").trim(),
+            chatId: (chatId || "").trim()
+        };
+        localStorage.setItem(TG_STORAGE_KEY, JSON.stringify(cfg));
+        window.TELEGRAM_CONFIG = cfg;
+        return cfg;
+    }
+
+    window.TELEGRAM_CONFIG = loadTelegramConfig();
+
+    function openTgSettingModal() {
+        const cfg = loadTelegramConfig();
+        document.getElementById("tgBotTokenInput").value = cfg.botToken || "";
+        document.getElementById("tgChatIdInput").value = cfg.chatId || "";
+        const statusEl = document.getElementById("tgSettingStatus");
+        statusEl.style.color = "#475569";
+        statusEl.innerText = (cfg.botToken && cfg.chatId)
+            ? "បានភ្ជាប់ Bot Token និង Chat ID រួចរាល់។"
+            : "សូមបញ្ចូល Bot Token និង Chat ID ដើម្បីភ្ជាប់ Telegram។";
+        document.getElementById("tgSettingModal").style.display = "flex";
+    }
+
+    function closeTgSettingModal() {
+        document.getElementById("tgSettingModal").style.display = "none";
+    }
+
+    function saveTelegramSettingFromModal() {
+        const tokenVal = document.getElementById("tgBotTokenInput").value.trim();
+        const chatIdVal = document.getElementById("tgChatIdInput").value.trim();
+        const statusEl = document.getElementById("tgSettingStatus");
+
+        if (!tokenVal || !chatIdVal) {
+            statusEl.style.color = "#e11d48";
+            statusEl.innerText = "សូមបំពេញទាំង Bot Token និង Chat ID!";
+            return;
+        }
+
+        persistTelegramConfig(tokenVal, chatIdVal);
+        statusEl.style.color = "#059669";
+        statusEl.innerText = "✅ បានរក្សាទុកការកំណត់ Telegram រួចរាល់!";
+    }
+
+    async function testTelegramConnection() {
+        const tokenVal = document.getElementById("tgBotTokenInput").value.trim();
+        const chatIdVal = document.getElementById("tgChatIdInput").value.trim();
+        const statusEl = document.getElementById("tgSettingStatus");
+
+        if (!tokenVal || !chatIdVal) {
+            statusEl.style.color = "#e11d48";
+            statusEl.innerText = "សូមបំពេញទាំង Bot Token និង Chat ID មុនតេស្ត!";
+            return;
+        }
+
+        persistTelegramConfig(tokenVal, chatIdVal);
+        statusEl.style.color = "#2563eb";
+        statusEl.innerText = "កំពុងតេស្តផ្ញើសារទៅ Telegram...";
+
+        try {
+            await sendTelegramMessage("✅ <b>តេស្តភ្ជាប់ Telegram ជោគជ័យ!</b>\nកម្មវិធីតាមដានចំណូលចំណាយបានភ្ជាប់ជាមួយ Telegram រួចរាល់។");
+            statusEl.style.color = "#059669";
+            statusEl.innerText = "✅ ផ្ញើសារតេស្តទៅ Telegram បានជោគជ័យ!";
+        } catch (err) {
+            statusEl.style.color = "#e11d48";
+            statusEl.innerText = "❌ ផ្ញើមិនបាន៖ " + (err.message || "ពិនិត្យ Token / Chat ID");
+        }
+    }
+
+    const WIFE_LOW_ALLOWANCE_THRESHOLD_KHR = 20000;
+    const WIFE_LOW_ALLOWANCE_THRESHOLD_USD = 5;
+
+    try {
+        firebase.initializeApp(firebaseConfig);
+    } catch (e) {
+        console.error("Firebase init error:", e);
+    }
+
+    const db = firebase.firestore();
+    const auth = firebase.auth();
+
+    const ADMIN_EMAIL = "seaknhak007@gmail.com";
+    const WIFE_EMAIL = "sothmom0211@gmail.com";
+
+    let transactions = [];
+    let wifeTransactions = [];
+    let trades = [];
+    let currentRole = "admin";
+    let editingId = null;
+    let editingTargetOwnerRole = null;
+    let editingWifeUserId = null;
+    let editingWifeEmail = null;
+    let editingTradeId = null;
+    let isSignUpMode = false;
+    let activeDotsTradeId = null;
+    let showAllBuyerLotsMode = false;
+
+    let currentInvoiceBase64 = '';
+    let currentIdCardBase64 = '';
+
+    const todayStr = new Date().toISOString().substring(0, 10);
+    document.getElementById('date').value = todayStr;
+    document.getElementById('tradeBuyDate').value = todayStr;
+    document.getElementById('filterMonth').value = todayStr.substring(0, 7);
+    document.getElementById('tradeFilterMonth').value = '';
+
+    document.getElementById('carPlateNumber').addEventListener('input', () => syncCarPlate('main'));
+    document.getElementById('carBrand').addEventListener('input', () => syncCarBrand('main'));
+
+    updateSupplierPayUI();
+
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.dots-btn') && !e.target.closest('#floatingDotsMenu')) {
+            document.getElementById('floatingDotsMenu').style.display = 'none';
+        }
+    });
+
+    auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
+        .catch((error) => console.error("Persistence error:", error));
+
+    updateDescriptionSuggestions();
+
+    function syncCarPlate(source) {
+        const mainInput = document.getElementById('carPlateNumber');
+        const buyerInput = document.getElementById('buyerCarPlate');
+        if (!mainInput || !buyerInput) return;
+        if (source === 'main') buyerInput.value = mainInput.value;
+        else mainInput.value = buyerInput.value;
+    }
+
+    function syncCarBrand(source) {
+        const mainInput = document.getElementById('carBrand');
+        const buyerInput = document.getElementById('buyerCarBrand');
+        if (!mainInput || !buyerInput) return;
+        if (source === 'main') buyerInput.value = mainInput.value;
+        else mainInput.value = buyerInput.value;
+    }
+
+    /* ================= TELEGRAM NOTIFICATION, DAILY & MONTHLY AUTO SUMMARY ================= */
+    async function sendTelegramMessage(messageText) {
+        const cfg = loadTelegramConfig();
+        const token = (cfg.botToken || '').trim();
+        const chatId = (cfg.chatId || '').trim();
+        if (!token || !chatId) {
+            throw new Error("មិនទាន់បានកំណត់ Bot Token និង Chat ID ក្នុង Telegram Setting ទេ។");
+        }
+        const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                chat_id: chatId,
+                text: messageText,
+                parse_mode: "HTML"
+            })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+            throw new Error(data.description || "Telegram API error");
+        }
+        return data;
+    }
+
+    function getCombinedAdminAndWifeList() {
+        const map = new Map();
+        (Array.isArray(transactions) ? transactions : []).forEach((t) => {
+            if (t && t.id) map.set(t.id, t);
+        });
+        (Array.isArray(wifeTransactions) ? wifeTransactions : []).forEach((t) => {
+            if (t && t.id) map.set(t.id, t);
+        });
+        return Array.from(map.values());
+    }
+
+    function summarizeTransactionsSubset(list) {
+        let adminIncUSD = 0, adminIncKHR = 0;
+        let adminExpUSD = 0, adminExpKHR = 0;
+        let adminWifeGiveUSD = 0, adminWifeGiveKHR = 0;
+
+        let wifeIncUSD = 0, wifeIncKHR = 0;
+        let wifeExpUSD = 0, wifeExpKHR = 0;
+
+        (Array.isArray(list) ? list : []).forEach((t) => {
+            const curr = t.currency || "USD";
+            const amt = Number(t.amount) || 0;
+            const isWifeOwner = (t.ownerRole === "wife");
+
+            if (isWifeOwner) {
+                if (t.type === "income") {
+                    if (curr === "KHR") wifeIncKHR += amt;
+                    else wifeIncUSD += amt;
+                } else {
+                    if (curr === "KHR") wifeExpKHR += amt;
+                    else wifeExpUSD += amt;
+                }
+            } else {
+                if (t.type === "income") {
+                    if (curr === "KHR") adminIncKHR += amt;
+                    else adminIncUSD += amt;
+                } else {
+                    if (curr === "KHR") adminExpKHR += amt;
+                    else adminExpUSD += amt;
+
+                    const isWifeGive = t.type === "wife" || (t.description && t.description.includes("ប្រពន្ធ"));
+                    if (isWifeGive) {
+                        if (curr === "KHR") adminWifeGiveKHR += amt;
+                        else adminWifeGiveUSD += amt;
+                    }
+                }
+            }
+        });
+
+        const totalExpUSD = adminExpUSD + wifeExpUSD;
+        const totalExpKHR = adminExpKHR + wifeExpKHR;
+        const totalIncUSD = adminIncUSD + wifeIncUSD;
+        const totalIncKHR = adminIncKHR + wifeIncKHR;
+
+        return {
+            adminIncUSD, adminIncKHR,
+            adminExpUSD, adminExpKHR,
+            adminWifeGiveUSD, adminWifeGiveKHR,
+            wifeIncUSD, wifeIncKHR,
+            wifeExpUSD, wifeExpKHR,
+            totalIncUSD, totalIncKHR,
+            totalExpUSD, totalExpKHR,
+            netUSD: totalIncUSD - totalExpUSD,
+            netKHR: totalIncKHR - totalExpKHR
+        };
+    }
+
+    function formatBothCurrencies(usdVal, khrVal) {
+        return `$${Number(usdVal || 0).toFixed(2)} | ${Number(khrVal || 0).toLocaleString("en-US")} ៛`;
+    }
+
+    function buildDailySummaryTelegramText(targetDateStr) {
+        const dStr = targetDateStr || todayStr;
+        const all = getCombinedAdminAndWifeList().filter(t => t.date === dStr);
+        const s = summarizeTransactionsSubset(all);
+
+        return (
+            `📅 <b>បូកសរុបប្រចាំថ្ងៃ (${dStr}) — Admin + ប្រពន្ធ</b>\n` +
+            `━━━━━━━━━━━━━━━━━━━━\n` +
+            `👨‍💼 <b>ផ្នែក Admin ថ្ងៃនេះ៖</b>\n` +
+            `  • ចំណូល៖ <b>${formatBothCurrencies(s.adminIncUSD, s.adminIncKHR)}</b>\n` +
+            `  • ចំណាយ៖ <b>${formatBothCurrencies(s.adminExpUSD, s.adminExpKHR)}</b>\n` +
+            `  • ឱ្យលុយប្រពន្ធ៖ <b>${formatBothCurrencies(s.adminWifeGiveUSD, s.adminWifeGiveKHR)}</b>\n` +
+            `👩 <b>ផ្នែក ប្រពន្ធ ថ្ងៃនេះ៖</b>\n` +
+            `  • ចំណូលចូល (ប្តីឱ្យ/ប្រាក់ខែ)៖ <b>${formatBothCurrencies(s.wifeIncUSD, s.wifeIncKHR)}</b>\n` +
+            `  • ប្រពន្ធចំណាយអស់ថ្ងៃនេះ៖ <b>${formatBothCurrencies(s.wifeExpUSD, s.wifeExpKHR)}</b>\n` +
+            `━━━━━━━━━━━━━━━━━━━━\n` +
+            `💸 <b>ចំណាយសរុបថ្ងៃនេះ (Admin + ប្រពន្ធ)៖</b>\n` +
+            `<b>👉 ${formatBothCurrencies(s.totalExpUSD, s.totalExpKHR)}</b>\n` +
+            `💵 <b>ចំណូលសរុបថ្ងៃនេះ៖</b> <b>${formatBothCurrencies(s.totalIncUSD, s.totalIncKHR)}</b>`
+        );
+    }
+
+    function buildMonthlySummaryTelegramText(targetMonthStr) {
+        const mStr = targetMonthStr || todayStr.substring(0, 7);
+        const all = getCombinedAdminAndWifeList().filter(t => t.date && t.date.startsWith(mStr));
+        const s = summarizeTransactionsSubset(all);
+
+        return (
+            `🗓️ <b>របាយការណ៍សរុបប្រចាំខែ (${mStr}) — Admin + ប្រពន្ធ</b>\n` +
+            `━━━━━━━━━━━━━━━━━━━━\n` +
+            `👨‍💼 <b>Admin ខែ ${mStr}៖</b>\n` +
+            `  • ចំណូលសរុប៖ <b>${formatBothCurrencies(s.adminIncUSD, s.adminIncKHR)}</b>\n` +
+            `  • ចំណាយសរុប៖ <b>${formatBothCurrencies(s.adminExpUSD, s.adminExpKHR)}</b>\n` +
+            `  • ឱ្យលុយប្រពន្ធសរុប៖ <b>${formatBothCurrencies(s.adminWifeGiveUSD, s.adminWifeGiveKHR)}</b>\n` +
+            `👩 <b>ប្រពន្ធ ខែ ${mStr}៖</b>\n` +
+            `  • ចំណូលចូលសរុប៖ <b>${formatBothCurrencies(s.wifeIncUSD, s.wifeIncKHR)}</b>\n` +
+            `  • ចំណាយសរុបរបស់ប្រពន្ធ៖ <b>${formatBothCurrencies(s.wifeExpUSD, s.wifeExpKHR)}</b>\n` +
+            `━━━━━━━━━━━━━━━━━━━━\n` +
+            `💵 <b>ចំណូលសរុបក្នុងខែ៖</b> <b>${formatBothCurrencies(s.totalIncUSD, s.totalIncKHR)}</b>\n` +
+            `💸 <b>ចំណាយសរុបក្នុងខែ (ទាំង ២)៖</b> <b>${formatBothCurrencies(s.totalExpUSD, s.totalExpKHR)}</b>\n` +
+            `💰 <b>នៅសល់សុទ្ធក្នុងខែ៖</b> <b>${formatBothCurrencies(s.netUSD, s.netKHR)}</b>`
+        );
+    }
+
+    function checkAndSendAutoEndOfMonthReport() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const monthIndex = now.getMonth();
+        const lastDayOfMonth = new Date(year, monthIndex + 1, 0).getDate();
+        const dayOfMonth = now.getDate();
+        const monthKey = `${year}-${String(monthIndex + 1).padStart(2, '0')}`;
+
+        // ផ្ញើរបាយការណ៍ដាច់ខែអូតូនៅថ្ងៃទី ៣០ ឬថ្ងៃចុងក្រោយនៃខែ
+        if (dayOfMonth === 30 || dayOfMonth === lastDayOfMonth) {
+            const lastSentKey = localStorage.getItem(TG_MONTHLY_SENT_KEY);
+            if (lastSentKey !== monthKey) {
+                const monthlyMsg = `⏰ <b>របាយការណ៍សរុបដាច់ខែស្វ័យប្រវត្តិ (ថ្ងៃទី ${dayOfMonth})!</b>\n\n` + buildMonthlySummaryTelegramText(monthKey);
+                sendTelegramMessage(monthlyMsg)
+                    .then(() => {
+                        localStorage.setItem(TG_MONTHLY_SENT_KEY, monthKey);
+                    })
+                    .catch((err) => console.warn("Auto monthly TG skipped:", err.message));
+            }
+        }
+    }
+
+    function notifyTransactionToTelegram(txData, actorRole, isEdit = false) {
+        const actorLabel = actorRole === "wife" ? "👩 ប្រពន្ធ" : "👨‍💼 Admin";
+        const actionLabel = isEdit ? "កែប្រែប្រតិបត្តិការ" : "កត់បញ្ចូលថ្មី";
+        const curr = txData.currency || "USD";
+        const amtNum = Number(txData.amount) || 0;
+        const amtFormatted = curr === "KHR"
+            ? `${amtNum.toLocaleString("en-US")} ៛`
+            : `$${amtNum.toFixed(2)}`;
+
+        let kindLabel = "";
+        if (txData.type === "income") {
+            kindLabel = txData.incomeCategory === "salary" ? "💼 ចំណូល (ប្រាក់ខែប្រពន្ធ)" : "💵 ចំណូល (+)";
+        } else if (txData.type === "wife") {
+            kindLabel = "💖 ឱ្យលុយប្រពន្ធ (-)";
+        } else {
+            const srcLabel = (actorRole === "wife")
+                ? (txData.expenseSource === "wife_salary" ? " [ទាញពីប្រាក់ខែ]" : " [ទាញពីលុយប្តីឱ្យ]")
+                : "";
+            kindLabel = `💸 ចំណាយ (-)${srcLabel}`;
+        }
+
+        const txDate = txData.date || todayStr;
+        const txMonth = txDate.substring(0, 7);
+
+        const singleMsg =
+            `<b>${actionLabel} — ${actorLabel}</b>\n` +
+            `📅 កាលបរិច្ឆេទ៖ <code>${txDate}</code>\n` +
+            `📌 ប្រភេទ៖ <b>${kindLabel}</b>\n` +
+            `💰 ទឹកប្រាក់៖ <b>${amtFormatted}</b>\n` +
+            `📝 កំណត់ចំណាំ៖ ${txData.description || "-"}`;
+
+        const dailySummaryMsg = buildDailySummaryTelegramText(txDate);
+        const monthlySummaryMsg = buildMonthlySummaryTelegramText(txMonth);
+
+        const fullBundleMsg = `${singleMsg}\n\n${dailySummaryMsg}\n\n${monthlySummaryMsg}`;
+
+        sendTelegramMessage(fullBundleMsg)
+            .catch((err) => console.warn("Telegram notify skipped:", err.message));
+    }
+
+    async function manualSendDailyAndMonthlyTelegram() {
+        const selectedMonth = document.getElementById('filterMonth')?.value || todayStr.substring(0, 7);
+        const targetDay = (todayStr.startsWith(selectedMonth)) ? todayStr : `${selectedMonth}-01`;
+        const msg = `${buildDailySummaryTelegramText(targetDay)}\n\n${buildMonthlySummaryTelegramText(selectedMonth)}`;
+
+        try {
+            await sendTelegramMessage(msg);
+            alert("✅ បានបាញ់របាយការណ៍ប្រចាំថ្ងៃ និងប្រចាំខែ (Admin + ប្រពន្ធ) ចូល Telegram រួចរាល់!");
+        } catch (err) {
+            alert("❌ មិនអាចបាញ់ទៅ Telegram បានទេ៖ " + (err.message || "សូមពិនិត្យ Telegram Setting"));
+        }
+    }
+
+    function computeWifeBalancesFromList(list) {
+        let husbandInUSD = 0, husbandInKHR = 0;
+        let husbandOutUSD = 0, husbandOutKHR = 0;
+        let salaryInUSD = 0, salaryInKHR = 0;
+        let salaryOutUSD = 0, salaryOutKHR = 0;
+        let totalOutUSD = 0, totalOutKHR = 0;
+
+        (Array.isArray(list) ? list : []).forEach((t) => {
+            const curr = t.currency || "USD";
+            const amt = Number(t.amount) || 0;
+
+            if (t.type === "income") {
+                if (t.incomeCategory === "salary") {
+                    if (curr === "KHR") salaryInKHR += amt;
+                    else salaryInUSD += amt;
+                } else {
+                    if (curr === "KHR") husbandInKHR += amt;
+                    else husbandInUSD += amt;
+                }
+            } else {
+                if (curr === "KHR") totalOutKHR += amt;
+                else totalOutUSD += amt;
+
+                if (t.expenseSource === "wife_salary") {
+                    if (curr === "KHR") salaryOutKHR += amt;
+                    else salaryOutUSD += amt;
+                } else {
+                    if (curr === "KHR") husbandOutKHR += amt;
+                    else husbandOutUSD += amt;
+                }
+            }
+        });
+
+        return {
+            husbandRemUSD: husbandInUSD - husbandOutUSD,
+            husbandRemKHR: husbandInKHR - husbandOutKHR,
+            salaryRemUSD: salaryInUSD - salaryOutUSD,
+            salaryRemKHR: salaryInKHR - salaryOutKHR,
+            totalOutUSD,
+            totalOutKHR
+        };
+    }
+
+    function evaluateWifeLowAllowanceAndAlert(allWifeTx, justSpentTx) {
+        const bal = computeWifeBalancesFromList(allWifeTx);
+        const banner = document.getElementById("wifeLowAlertBanner");
+
+        const isLowKHR = bal.husbandRemKHR <= WIFE_LOW_ALLOWANCE_THRESHOLD_KHR && (bal.husbandRemKHR > 0 || justSpentTx?.currency === "KHR");
+        const isLowUSD = bal.husbandRemUSD <= WIFE_LOW_ALLOWANCE_THRESHOLD_USD && (bal.husbandRemUSD > 0 || justSpentTx?.currency === "USD");
+
+        const alerts = [];
+        if (justSpentTx && justSpentTx.type === "expense" && (justSpentTx.expenseSource || "husband_money") === "husband_money") {
+            if (justSpentTx.currency === "KHR" && bal.husbandRemKHR <= WIFE_LOW_ALLOWANCE_THRESHOLD_KHR) {
+                alerts.push(`លុយដែលប្តីបាញ់ឱ្យប្រពន្ធជិតអស់ហើយ នៅសល់តែ <b>${bal.husbandRemKHR.toLocaleString("en-US")} ៛</b> ទេ! សូមបាញ់បន្តឱ្យប្រពន្ធដើម្បីទុកទិញរបស់របរ។`);
+            } else if (justSpentTx.currency === "USD" && bal.husbandRemUSD <= WIFE_LOW_ALLOWANCE_THRESHOLD_USD) {
+                alerts.push(`លុយដែលប្តីបាញ់ឱ្យប្រពន្ធជិតអស់ហើយ នៅសល់តែ <b>$${bal.husbandRemUSD.toFixed(2)}</b> ទេ! សូមបាញ់បន្តឱ្យប្រពន្ធដើម្បីទុកទិញរបស់របរ។`);
+            }
+        }
+
+        if (banner) {
+            if (isLowKHR || isLowUSD) {
+                const parts = [];
+                if (isLowKHR) parts.push(`${bal.husbandRemKHR.toLocaleString("en-US")} ៛`);
+                if (isLowUSD) parts.push(`$${bal.husbandRemUSD.toFixed(2)}`);
+                banner.innerHTML = `⚠️ <b>ALERT លុយប្រពន្ធជិតអស់!</b> លុយដែលប្តីឱ្យប្រពន្ធនៅសល់តែ <b>${parts.join(" / ")}</b> ទេ — សូមបាញ់បន្តឱ្យប្រពន្ធដើម្បីទុកទិញរបស់របរ។`;
+                banner.style.display = "block";
+            } else {
+                banner.style.display = "none";
+            }
+        }
+
+        if (alerts.length > 0) {
+            const tgAlert = `🚨 <b>ALERT លុយប្រពន្ធជិតអស់!</b>\n` + alerts.join("\n");
+            sendTelegramMessage(tgAlert).catch((err) => console.warn("Telegram alert skipped:", err.message));
+            alert(alerts.join("\n").replace(/<\/?b>/g, ""));
+        }
+    }
+
+    /* ================= REAL PDF FILE GENERATOR (.pdf) FOR TELEGRAM & DOWNLOAD ================= */
+    function triggerPdfDownload(titleText, linesArray, filename) {
+        try {
+            const pageWidth = 1240;
+            const pageHeight = 1754;
+            const marginX = 64;
+            const maxW = pageWidth - marginX * 2;
+            const lineH = 34;
+
+            const measureCtx = document.createElement('canvas').getContext('2d');
+            measureCtx.font = '23px "Kantumruy Pro", sans-serif';
+
+            const wrapped = [];
+            (linesArray || []).forEach((line) => {
+                const text = String(line || '');
+                if (!text) {
+                    wrapped.push('');
+                    return;
+                }
+                let cur = '';
+                for (let i = 0; i < text.length; i++) {
+                    const test = cur + text[i];
+                    if (measureCtx.measureText(test).width > maxW && cur.length > 0) {
+                        wrapped.push(cur);
+                        cur = text[i];
+                    } else {
+                        cur = test;
+                    }
+                }
+                wrapped.push(cur);
+            });
+
+            const linesPerPage = Math.floor((pageHeight - 230) / lineH);
+            const totalPages = Math.max(1, Math.ceil(wrapped.length / linesPerPage));
+            const pageJpegBuffers = [];
+
+            for (let p = 0; p < totalPages; p++) {
+                const canvas = document.createElement('canvas');
+                canvas.width = pageWidth;
+                canvas.height = pageHeight;
+                const ctx = canvas.getContext('2d');
+
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, pageWidth, pageHeight);
+
+                ctx.fillStyle = '#1e3a8a';
+                ctx.fillRect(0, 0, pageWidth, 130);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 32px "Kantumruy Pro", sans-serif';
+                ctx.fillText(titleText || 'Report', marginX, 58);
+
+                ctx.fillStyle = '#e2e8f0';
+                ctx.font = '21px "Kantumruy Pro", sans-serif';
+                ctx.fillText(`Date: ${new Date().toLocaleDateString('en-GB')}  |  Page ${p + 1}/${totalPages}`, marginX, 98);
+
+                let y = 175;
+                const slice = wrapped.slice(p * linesPerPage, (p + 1) * linesPerPage);
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '23px "Kantumruy Pro", sans-serif';
+
+                slice.forEach((l) => {
+                    if (l.startsWith('===')) {
+                        ctx.fillStyle = '#1e3a8a';
+                        ctx.font = 'bold 25px "Kantumruy Pro", sans-serif';
+                        ctx.fillText(l.replace(/===/g, '').trim(), marginX, y);
+                        ctx.fillStyle = '#0f172a';
+                        ctx.font = '23px "Kantumruy Pro", sans-serif';
+                    } else {
+                        ctx.fillText(l, marginX, y);
+                    }
+                    y += lineH;
+                });
+
+                ctx.fillStyle = '#64748b';
+                ctx.font = '19px "Kantumruy Pro", sans-serif';
+                ctx.fillText('Seak Nhak — Expense & Trade Report', marginX, pageHeight - 40);
+
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                const base64 = dataUrl.split(',')[1];
+                const binaryStr = atob(base64);
+                const bytes = new Uint8Array(binaryStr.length);
+                for (let i = 0; i < binaryStr.length; i++) {
+                    bytes[i] = binaryStr.charCodeAt(i);
+                }
+                pageJpegBuffers.push({ bytes, w: pageWidth, h: pageHeight });
+            }
+
+            const encoder = new TextEncoder();
+            const chunks = [];
+            const offsets = [0];
+            let bytePos = 0;
+
+            function pushStr(s) {
+                const b = encoder.encode(s);
+                chunks.push(b);
+                bytePos += b.length;
+            }
+            function pushBytes(b) {
+                chunks.push(b);
+                bytePos += b.length;
+            }
+
+            pushStr('%PDF-1.4\n');
+
+            const catalogObjNum = 1;
+            const pagesObjNum = 2;
+            const pageObjs = [];
+            let nextObjNum = 3;
+
+            for (let i = 0; i < pageJpegBuffers.length; i++) {
+                const pageObj = nextObjNum++;
+                const imgObj = nextObjNum++;
+                const contentObj = nextObjNum++;
+                pageObjs.push({ pageObj, imgObj, contentObj, jpeg: pageJpegBuffers[i] });
+            }
+
+            offsets[catalogObjNum] = bytePos;
+            pushStr(`${catalogObjNum} 0 obj\n<< /Type /Catalog /Pages ${pagesObjNum} 0 R >>\nendobj\n`);
+
+            const kidsRefs = pageObjs.map(o => `${o.pageObj} 0 R`).join(' ');
+            offsets[pagesObjNum] = bytePos;
+            pushStr(`${pagesObjNum} 0 obj\n<< /Type /Pages /Kids [ ${kidsRefs} ] /Count ${pageObjs.length} >>\nendobj\n`);
+
+            const pdfPtW = 595.28;
+            const pdfPtH = 841.89;
+
+            pageObjs.forEach((o) => {
+                offsets[o.pageObj] = bytePos;
+                pushStr(`${o.pageObj} 0 obj\n<< /Type /Page /Parent ${pagesObjNum} 0 R /MediaBox [0 0 ${pdfPtW} ${pdfPtH}] /Resources << /XObject << /Im${o.imgObj} ${o.imgObj} 0 R >> >> /Contents ${o.contentObj} 0 R >>\nendobj\n`);
+
+                offsets[o.imgObj] = bytePos;
+                pushStr(`${o.imgObj} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${o.jpeg.w} /Height ${o.jpeg.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${o.jpeg.bytes.length} >>\nstream\n`);
+                pushBytes(o.jpeg.bytes);
+                pushStr(`\nendstream\nendobj\n`);
+
+                const streamCmd = `q ${pdfPtW} 0 0 ${pdfPtH} 0 0 cm /Im${o.imgObj} Do Q\n`;
+                offsets[o.contentObj] = bytePos;
+                pushStr(`${o.contentObj} 0 obj\n<< /Length ${streamCmd.length} >>\nstream\n${streamCmd}endstream\nendobj\n`);
+            });
+
+            const xrefPos = bytePos;
+            const totalObjs = nextObjNum - 1;
+            pushStr(`xref\n0 ${totalObjs + 1}\n`);
+            pushStr('0000000000 65535 f \n');
+            for (let i = 1; i <= totalObjs; i++) {
+                pushStr(`${String(offsets[i] || 0).padStart(10, '0')} 00000 n \n`);
+            }
+            pushStr(`trailer\n<< /Size ${totalObjs + 1} /Root ${catalogObjNum} 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+            const blob = new Blob(chunks, { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename || 'report.pdf';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 1000);
+        } catch (err) {
+            console.error('PDF generation error:', err);
+            alert('មានបញ្ហាក្នុងការបង្កើត PDF៖ ' + err.message);
+        }
+    }
+
+    function saveFullDailyAndHistoryPdf() {
+        const selectedMonth = document.getElementById('filterMonth').value;
+        const labelMonth = selectedMonth || 'គ្រប់ខែទាំងអស់';
+        const filtered = selectedMonth
+            ? transactions.filter(t => t.date && t.date.startsWith(selectedMonth))
+            : transactions;
+        const sorted = [...filtered].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+        const lines = [
+            `=== សង្ខេបរបាយការណ៍ប្រចាំថ្ងៃ (${labelMonth}) ===`
+        ];
+
+        if (currentRole === "wife") {
+            lines.push(
+                `លុយប្តីឱ្យ (សល់): $${document.getElementById('wifeHusbandRemUSD').innerText} | ${document.getElementById('wifeHusbandRemKHR').innerText} ៛`,
+                `ប្រាក់ខែប្រពន្ធ (សល់): $${document.getElementById('wifeSalaryRemUSD').innerText} | ${document.getElementById('wifeSalaryRemKHR').innerText} ៛`,
+                `ចំណាយសរុបរបស់ប្រពន្ធ: $${document.getElementById('wifeSpentTotalUSD').innerText} | ${document.getElementById('wifeSpentTotalKHR').innerText} ៛`
+            );
+        } else {
+            lines.push(
+                `ចំណូលសរុប: $${document.getElementById('totalIncomeUSD').innerText} | ${document.getElementById('totalIncomeKHR').innerText} ៛`,
+                `ចំណាយសរុប: $${document.getElementById('totalExpenseUSD').innerText} | ${document.getElementById('totalExpenseKHR').innerText} ៛`,
+                `ឱ្យលុយប្រពន្ធ: $${document.getElementById('totalWifeUSD').innerText} | ${document.getElementById('totalWifeKHR').innerText} ៛`,
+                `នៅសល់លុយសុទ្ធ: $${document.getElementById('balanceUSD').innerText} | ${document.getElementById('balanceKHR').innerText} ៛`
+            );
+        }
+
+        lines.push('', `=== ប្រវត្តិចំណូលចំណាយប្រចាំថ្ងៃ (${sorted.length} รายการ) ===`);
+
+        if (sorted.length === 0) {
+            lines.push('មិនទាន់មានទិន្នន័យសម្រាប់ខែនេះទេ។');
+        } else {
+            sorted.forEach((t, idx) => {
+                let typeTxt = t.type === 'income' ? 'ចំណូល (+)' : 'ចំណាយ (-)';
+                if (currentRole === 'wife') {
+                    if (t.type === 'income') {
+                        typeTxt = t.incomeCategory === 'salary' ? 'ប្រាក់ខែ (+)' : 'លុយប្តីឱ្យ (+)';
+                    } else {
+                        typeTxt = t.expenseSource === 'wife_salary' ? 'ចំណាយ [ពីប្រាក់ខែ] (-)' : 'ចំណាយ [ពីលុយប្តីឱ្យ] (-)';
+                    }
+                }
+                const amtStr = formatAmount(Number(t.amount) || 0, t.currency || 'USD', t.type);
+                lines.push(`${idx + 1}. [${t.date || '-'}] ${typeTxt} | ${amtStr} | ${t.description || '-'}`);
+            });
+        }
+
+        triggerPdfDownload(`របាយការណ៍ & ប្រវត្តិប្រចាំថ្ងៃ (${labelMonth})`, lines, `daily-report-${selectedMonth || 'all'}.pdf`);
+    }
+
+    function saveWifeReportPdf() {
+        const selectedMonth = document.getElementById('filterMonth')?.value || '';
+        const labelMonth = selectedMonth || 'គ្រប់ខែទាំងអស់';
+        const filtered = selectedMonth
+            ? wifeTransactions.filter(t => t.date && t.date.startsWith(selectedMonth))
+            : wifeTransactions;
+        const sorted = [...filtered].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+        const lines = [
+            `=== របាយការណ៍លុយប្តីឱ្យ / ប្រាក់ខែ / ចំណាយរបស់ប្រពន្ធ (${labelMonth}) ===`,
+            `លុយប្តីឱ្យ (សល់): $${document.getElementById('wifeAdminHubRemUSD').innerText} | ${document.getElementById('wifeAdminHubRemKHR').innerText} ៛`,
+            `ប្រាក់ខែប្រពន្ធ (សល់): $${document.getElementById('wifeAdminSalRemUSD').innerText} | ${document.getElementById('wifeAdminSalRemKHR').innerText} ៛`,
+            `ប្រពន្ធចំណាយអស់: $${document.getElementById('wifeTotalOutUSD').innerText} | ${document.getElementById('wifeTotalOutKHR').innerText} ៛`,
+            '',
+            `=== បញ្ជីប្រតិបត្តិការរបស់ប្រពន្ធ (${sorted.length} รายการ) ===`
+        ];
+
+        if (sorted.length === 0) {
+            lines.push('មិនទាន់មានទិន្នន័យរបស់ប្រពន្ធទេ។');
+        } else {
+            sorted.forEach((t, idx) => {
+                const typeTxt = t.type === 'income'
+                    ? (t.incomeCategory === 'salary' ? 'ប្រាក់ខែប្រពន្ធ (+)' : 'លុយប្តីឱ្យ (+)')
+                    : (t.expenseSource === 'wife_salary' ? 'ចំណាយ [ពីប្រាក់ខែ] (-)' : 'ចំណាយ [ពីលុយប្តីឱ្យ] (-)');
+                const amtStr = formatAmount(Number(t.amount) || 0, t.currency || 'USD', t.type);
+                lines.push(`${idx + 1}. [${t.date || '-'}] ${typeTxt} | ${amtStr} | ${t.description || '-'}`);
+            });
+        }
+
+        triggerPdfDownload(`របាយការណ៍ប្រពន្ធ (${labelMonth})`, lines, `wife-report-${selectedMonth || 'all'}.pdf`);
+    }
+
+    function saveCarModalPdf(item) {
+        if (!item) return;
+        const curr = item.currency || 'USD';
+        const isItem = item.category === 'item';
+        const stats = isItem ? computeItemStockStats(item.quantity, item.buyerLots) : null;
+        const unitCost = getTradeUnitCost(item);
+        const totalCost = getTradeTotalCost(item);
+        const totalSell = getTradeTotalSell(item);
+        const profitOnly = getTradeProfitOnly(item);
+        const rawDiff = getTradeRawDiff(item);
+        const logs = Array.isArray(item.repairLogs) ? item.repairLogs : [];
+        const payStatus = item.supplierPayStatus || 'unpaid';
+        const payAmt = item.supplierPayAmount !== undefined ? Number(item.supplierPayAmount) : totalCost;
+
+        let profitText = 'មិនទាន់លក់';
+        if (rawDiff !== null) {
+            profitText = profitOnly > 0 ? `ចំណេញ +${formatMoneyRaw(profitOnly, curr)}` : `មិនចំណេញ (${formatMoneyRaw(rawDiff, curr)})`;
+        }
+
+        const lines = [
+            `=== ព័ត៌មានលម្អិត៖ ${item.itemName || '-'} ===`,
+            `ថ្ងៃទិញចូល: ${item.buyDate || item.date || '-'} | ថ្ងៃលក់ចេញ: ${item.sellDate || '-'}`,
+            `ថ្លៃដើម/១ (លុយហោប៉ាវខ្លួនឯង): ${formatMoneyRaw(unitCost, curr)} (សរុប ${formatMoneyRaw(totalCost, curr)})`,
+            `លក់ចេញ: ${totalSell > 0 ? formatMoneyRaw(totalSell, curr) : '-'} | លទ្ធផល: ${profitText}`,
+            `ស្ថានភាពអ្នកលក់: ${payStatus === 'paid' ? 'ទូទាត់រួច' : 'ជំពាក់គេ'} (${formatMoneyRaw(payAmt, curr)})`
+        ];
+
+        if (!isItem) {
+            lines.push(`ផ្លាកលេខ: ${item.carPlate || '-'} | ម៉ាកឡាន: ${item.carBrand || '-'}`);
+            lines.push(`អ្នកទិញ: ${item.buyerName || '-'} | ទូរសព្ទ: ${item.buyerPhone || '-'}`);
+        } else {
+            lines.push(`ស្តុក: ទិញ ${stats.totalBought} | ផ្ញើ ${stats.sentQty} | វេចខ្ចប់ ${stats.packingQty} | សល់ ${stats.remainingQty}`);
+            (item.buyerLots || []).forEach((l, i) => {
+                const st = l.payStatus === 'paid' ? 'ទូទាត់រួច' : `ជំពាក់យើង (${formatMoneyRaw(l.debtAmount || 0, curr)})`;
+                lines.push(`អ្នកទិញ #${i + 1}: ${l.name || '-'} | ទូរសព្ទ: ${l.phone || '-'} | ទីតាំង: ${l.location || '-'} | ចំនួន: ${l.qty || 0} | ${st}${l.payNote ? ' | Note: ' + l.payNote : ''}`);
+            });
+        }
+
+        if (item.note) lines.push(`កំណត់ចំណាំ: ${item.note}`);
+
+        if (logs.length > 0) {
+            lines.push('', '=== ប្រវត្តិជួសជុល ===');
+            logs.forEach((r, idx) => {
+                lines.push(`${idx + 1}. [${r.date || '-'}] ${r.title || '-'} — ${formatMoneyRaw(r.cost || 0, curr)}${r.note ? ' (' + r.note + ')' : ''}`);
+            });
+        }
+
+        triggerPdfDownload(`ព័ត៌មាន៖ ${item.itemName || 'detail'}`, lines, `${(item.itemName || 'detail').replace(/\s+/g, '_')}.pdf`);
+    }
+
+    /* ================= SAVED TRADE ITEMS DROPDOWN BY CATEGORY ================= */
+    function populateSavedTradeItemsDropdown() {
+        const selectEl = document.getElementById('savedTradeItemSelect');
+        const labelEl = document.getElementById('savedItemsDropdownLabel');
+        const openBtn = document.getElementById('openSelectedItemModalBtn');
+        if (!selectEl) return;
+
+        const currentCat = document.getElementById('tradeCategory').value;
+        const matchingItems = trades.filter(t => (t.category || 'car') === currentCat);
+
+        if (labelEl) {
+            labelEl.innerText = currentCat === 'car'
+                ? '🚗 ជ្រើសរើសមុខទំនិញឡានដែលបានបញ្ចូលរួច (លោតតែមុខទំនិញឡាន)៖'
+                : '📦 ជ្រើសរើសមុខទំនិញ/របស់ផ្សេងៗដែលបានបញ្ចូលរួច (លោតទំនិញរបស់ផ្សេងៗទាំងអស់)៖';
+        }
+
+        const prevVal = selectEl.value;
+        selectEl.innerHTML = `<option value="">-- ចុចជ្រើសរើសមុខទំនិញដែលបានបញ្ចូលរួច (${matchingItems.length}) --</option>`;
+
+        matchingItems.forEach((item) => {
+            const opt = document.createElement('option');
+            opt.value = item.id;
+            const spec = item.category === 'car'
+                ? [item.carBrand, item.carPlate].filter(Boolean).join(' • ')
+                : `សល់ ${computeItemStockStats(item.quantity, item.buyerLots).remainingQty}/${Math.max(1, parseInt(item.quantity) || 1)}`;
+            opt.textContent = `${item.itemName}${spec ? ' (' + spec + ')' : ''} — ${item.buyDate || item.date || ''}`;
+            selectEl.appendChild(opt);
+        });
+
+        if (matchingItems.some(i => i.id === prevVal)) {
+            selectEl.value = prevVal;
+            if (openBtn) openBtn.style.display = 'inline-block';
+        } else {
+            selectEl.value = '';
+            if (openBtn) openBtn.style.display = 'none';
+        }
+    }
+
+    function onSelectSavedTradeItem() {
+        const selectEl = document.getElementById('savedTradeItemSelect');
+        const openBtn = document.getElementById('openSelectedItemModalBtn');
+        const id = selectEl ? selectEl.value : '';
+        if (!id) {
+            if (openBtn) openBtn.style.display = 'none';
+            return;
+        }
+        if (openBtn) openBtn.style.display = 'inline-block';
+        editTradeItem(id, false);
+    }
+
+    function openSelectedSavedTradeModal() {
+        const id = document.getElementById('savedTradeItemSelect')?.value || editingTradeId;
+        if (id) openCarInfoModal(id, false);
+    }
+
+    /* ================= ROLE / MODE SWITCHER ================= */
+    function switchRole(role) {
+        if (currentRole === "wife") return;
+        const dailySec = document.getElementById('dailyRoleSection');
+        const tradeSec = document.getElementById('tradeRoleSection');
+        const tabDaily = document.getElementById('tabDailyBtn');
+        const tabTrade = document.getElementById('tabTradeBtn');
+
+        if (role === 'daily') {
+            dailySec.style.display = 'block';
+            tradeSec.style.display = 'none';
+            tabDaily.className = 'role-tab-btn active-daily';
+            tabTrade.className = 'role-tab-btn';
+            renderTransactions();
+        } else {
+            dailySec.style.display = 'none';
+            tradeSec.style.display = 'block';
+            tabDaily.className = 'role-tab-btn';
+            tabTrade.className = 'role-tab-btn active-trade';
+            populateSavedTradeItemsDropdown();
+            renderTrades();
+        }
+    }
+
+    function populateTypeSelectForRole(role, selectedValue = null) {
+        const typeSelect = document.getElementById('type');
+        if (!typeSelect) return;
+
+        if (role === "wife") {
+            typeSelect.innerHTML = `
+                <option value="income_husband">💖 ចំណូល — លុយប្តីឱ្យ (+)</option>
+                <option value="income_salary">💼 ចំណូល — ប្រាក់ខែរបស់ខ្ញុំ (+)</option>
+                <option value="expense">💸 ចំណាយ (-)</option>
+            `;
+        } else {
+            typeSelect.innerHTML = `
+                <option value="income">ចំណូល (+)</option>
+                <option value="expense">ចំណាយទូទៅ (-)</option>
+                <option value="wife">💖 ឱ្យលុយប្រពន្ធ (-)</option>
+            `;
+        }
+
+        if (selectedValue) {
+            typeSelect.value = selectedValue;
+        }
+        handleTypeChange();
+    }
+
+    function handleTypeChange() {
+        const typeVal = document.getElementById('type').value;
+        const descInput = document.getElementById('description');
+        const sourceGroup = document.getElementById('wifeExpenseSourceGroup');
+
+        if (typeVal === 'wife' && !descInput.value.trim()) {
+            descInput.value = 'ឱ្យលុយប្រពន្ធ';
+        } else if (typeVal === 'income_salary' && !descInput.value.trim()) {
+            descInput.value = 'ប្រាក់ខែ';
+        }
+
+        if (sourceGroup) {
+            const showSource = (currentRole === "wife" && typeVal === "expense");
+            sourceGroup.style.display = showSource ? "block" : "none";
+            if (showSource) {
+                handleWifeExpenseSourceChange();
+            }
+        }
+    }
+
+    function handleWifeExpenseSourceChange() {
+        const hintEl = document.getElementById('wifeSourceBalanceHint');
+        const src = document.getElementById('wifeExpenseSource')?.value || 'husband_money';
+        if (!hintEl) return;
+        const bal = computeWifeBalancesFromList(transactions);
+        if (src === 'wife_salary') {
+            hintEl.innerText = `សមតុល្យប្រាក់ខែបច្ចុប្បន្ន៖ $${bal.salaryRemUSD.toFixed(2)} | ${bal.salaryRemKHR.toLocaleString('en-US')} ៛`;
+        } else {
+            hintEl.innerText = `សមតុល្យលុយប្តីឱ្យបច្ចុប្បន្ន៖ $${bal.husbandRemUSD.toFixed(2)} | ${bal.husbandRemKHR.toLocaleString('en-US')} ៛`;
+        }
+    }
+
+    /* ================= AUTH FUNCTIONS ================= */
+    function showAuthSubSection(sectionId) {
+        const sections = ['authBox', 'resetPasswordBox', 'changePasswordBox', 'paywallBox', 'appContent'];
+        sections.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.style.display = (id === sectionId) ? 'block' : 'none';
+        });
+    }
+
+    function isAccountActive(user) {
+        if (!user.metadata.creationTime) return true;
+        const creationDate = new Date(user.metadata.creationTime);
+        const currentDate = new Date();
+        const diffDays = Math.ceil(Math.abs(currentDate - creationDate) / (1000 * 60 * 60 * 24));
+        return diffDays <= 30;
+    }
+
+    function toggleAuthMode() {
+        isSignUpMode = !isSignUpMode;
+        const title = document.getElementById('authTitle');
+        const btn = document.getElementById('authMainBtn');
+        const switchText = document.getElementById('authSwitchText');
+        const switchLink = document.getElementById('authSwitchLink');
+        const resetPassToggle = document.getElementById('resetPassToggle');
+
+        if (isSignUpMode) {
+            title.innerText = 'ចុះឈ្មោះគណនីថ្មី';
+            btn.innerText = 'ចុះឈ្មោះ';
+            switchText.innerText = 'មានគណនីរួចហើយ?';
+            switchLink.innerText = 'ចូល';
+            resetPassToggle.style.display = 'none';
+        } else {
+            title.innerText = 'ចូលគណនី';
+            btn.innerText = 'ចូល';
+            switchText.innerText = 'មិនទាន់មានគណនី?';
+            switchLink.innerText = 'ចុះឈ្មោះ';
+            resetPassToggle.style.display = 'inline';
+        }
+    }
+
+    function sendPasswordReset() {
+        const email = document.getElementById('resetEmail').value.trim();
+        if (!email) return alert('សូមបញ្ចូលអ៊ីមែលរបស់អ្នក');
+        auth.sendPasswordResetEmail(email)
+            .then(() => {
+                alert('តំណភ្ជាប់សម្រាប់កំណត់លេខសម្ងាត់ថ្មីត្រូវបានផ្ញើទៅកាន់អ៊ីមែលរបស់អ្នកហើយ!');
+                showAuthSubSection('authBox');
+            })
+            .catch(err => alert('កំហុស៖ ' + err.message));
+    }
+
+    function changePassword() {
+        const oldPassword = document.getElementById('oldPassword').value;
+        const newPassword = document.getElementById('newPassword').value;
+        const confirmNewPassword = document.getElementById('confirmNewPassword').value;
+
+        if (!oldPassword || !newPassword || !confirmNewPassword) return alert('សូមបំពេញគ្រប់ប្រអប់ទិន្នន័យ');
+        if (newPassword !== confirmNewPassword) return alert('លេខសម្ងាត់ថ្មីមិនដូចគ្នាទេ');
+
+        const user = auth.currentUser;
+        if (!user) return;
+
+        const credential = firebase.auth.EmailAuthProvider.credential(user.email, oldPassword);
+        user.reauthenticateWithCredential(credential).then(() => {
+            user.updatePassword(newPassword).then(() => {
+                alert('លេខសម្ងាត់ត្រូវបានផ្លាស់ប្តូរដោយជោគជ័យ!');
+                document.getElementById('oldPassword').value = '';
+                document.getElementById('newPassword').value = '';
+                document.getElementById('confirmNewPassword').value = '';
+                showAuthSubSection('appContent');
+            }).catch(err => alert('កំហុសពេលប្តូរលេខសម្ងាត់៖ ' + err.message));
+        }).catch(() => alert('លេខសម្ងាត់ចាស់មិនត្រឹមត្រូវទេ'));
+    }
+
+    function handleAuthAction() {
+        const email = document.getElementById('userEmail').value.trim();
+        const password = document.getElementById('userPassword').value.trim();
+        if (!email || !password) return alert('សូមបំពេញអ៊ីមែល និងលេខសម្ងាត់');
+
+        if (isSignUpMode) {
+            auth.createUserWithEmailAndPassword(email, password).catch(err => alert("កំហុសចុះឈ្មោះ៖ " + err.message));
+        } else {
+            auth.signInWithEmailAndPassword(email, password).catch(err => alert("កំហុសចូលគណនី៖ " + err.message));
+        }
+    }
+
+    function logoutUser() { auth.signOut(); }
+
+    function resolveRole(email) {
+        if (email && email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) return "admin";
+        return "wife";
+    }
+
+    function applyRoleUI(role) {
+        currentRole = role;
+        const roleBadge = document.getElementById('displayUserRoleBadge');
+        const roleTabs = document.querySelector('.role-tabs');
+        const adminWifeBox = document.getElementById('adminWifeReportBox');
+        const tradeSec = document.getElementById('tradeRoleSection');
+        const dailySec = document.getElementById('dailyRoleSection');
+        const adminGrid = document.getElementById('adminDailySummaryGrid');
+        const wifeGrid = document.getElementById('wifeDailySummaryGrid');
+
+        if (role === "wife") {
+            if (roleBadge) roleBadge.innerText = "រូល៖ ប្រពន្ធ";
+            if (roleTabs) roleTabs.style.display = "none";
+            if (adminWifeBox) adminWifeBox.style.display = "none";
+            if (tradeSec) tradeSec.style.display = "none";
+            if (dailySec) dailySec.style.display = "block";
+            if (adminGrid) adminGrid.style.display = "none";
+            if (wifeGrid) wifeGrid.style.display = "grid";
+            populateTypeSelectForRole("wife", "expense");
+        } else {
+            if (roleBadge) roleBadge.innerText = "រូល៖ Admin";
+            if (roleTabs) roleTabs.style.display = "grid";
+            if (adminWifeBox) adminWifeBox.style.display = "block";
+            if (adminGrid) adminGrid.style.display = "grid";
+            if (wifeGrid) wifeGrid.style.display = "none";
+            populateTypeSelectForRole("admin", "income");
+        }
+    }
+
+    auth.onAuthStateChanged((user) => {
+        if (user) {
+            const userEmail = user.email;
+            const isExempt = (userEmail && (userEmail.toLowerCase() === ADMIN_EMAIL.toLowerCase() || userEmail.toLowerCase() === WIFE_EMAIL.toLowerCase()));
+            if (isExempt || isAccountActive(user)) {
+                showAuthSubSection('appContent');
+                document.getElementById('displayUserEmail').innerText = userEmail;
+                const role = resolveRole(userEmail);
+                applyRoleUI(role);
+                loadTransactionsFromFirestore();
+                if (role === "admin") {
+                    loadTradesFromFirestore();
+                    loadWifeTransactionsForAdmin();
+                }
+            } else {
+                showAuthSubSection('paywallBox');
+            }
+        } else {
+            showAuthSubSection('authBox');
+        }
+    });
+
+    /* ================= DAILY TRANSACTIONS + WIFE SALARY / SOURCE + TELEGRAM ================= */
+    function applyDurationPreset() {
+        const durationSelect = document.getElementById('durationSelect');
+        const daysInput = document.getElementById('days');
+        if (durationSelect.value !== 'custom') daysInput.value = durationSelect.value;
+    }
+
+    function saveDescriptionSuggestion(desc) {
+        if (!desc) return;
+        let suggestions = JSON.parse(localStorage.getItem('expenseDescriptions') || '[]');
+        if (!suggestions.includes(desc)) {
+            suggestions.push(desc);
+            localStorage.setItem('expenseDescriptions', JSON.stringify(suggestions));
+            updateDescriptionSuggestions();
+        }
+    }
+
+    function updateDescriptionSuggestions() {
+        const datalist = document.getElementById('descriptionSuggestions');
+        if (!datalist) return;
+        const suggestions = JSON.parse(localStorage.getItem('expenseDescriptions') || '[]');
+        datalist.innerHTML = '';
+        suggestions.forEach(item => {
+            const option = document.createElement('option');
+            option.value = item;
+            datalist.appendChild(option);
+        });
+    }
+
+    function showDailyEditingBanner(text) {
+        const banner = document.getElementById('dailyEditingBanner');
+        const label = document.getElementById('dailyEditingLabel');
+        if (banner && label) {
+            label.innerText = text;
+            banner.style.display = 'flex';
+        }
+    }
+
+    function cancelDailyEdit() {
+        editingId = null;
+        editingTargetOwnerRole = null;
+        editingWifeUserId = null;
+        editingWifeEmail = null;
+        document.getElementById('dailyEditingBanner').style.display = 'none';
+        document.getElementById('dailySaveBtn').innerText = 'រក្សាទុកប្រតិបត្តិការ';
+        document.getElementById('date').value = todayStr;
+        populateTypeSelectForRole(currentRole, currentRole === "wife" ? "expense" : "income");
+        document.getElementById('currency').value = 'USD';
+        document.getElementById('description').value = '';
+        document.getElementById('dailyAmount').value = '';
+        document.getElementById('days').value = '1';
+        document.getElementById('durationSelect').value = 'custom';
+    }
+
+    function loadTransactionsFromFirestore(justSavedTx = null, targetOwnerForNotify = null, wasEditingNotify = false) {
+        const user = auth.currentUser;
+        if (!user) return;
+
+        const queryRef = (currentRole === "wife")
+            ? db.collection('transactions').where('ownerRole', '==', 'wife')
+            : db.collection('transactions').where('userId', '==', user.uid);
+
+        queryRef.get().then((snapshot) => {
+            transactions = [];
+            snapshot.forEach((doc) => {
+                const data = doc.data();
+                if (currentRole === "wife" || data.ownerRole !== "wife") {
+                    transactions.push({ id: doc.id, ...data });
+                }
+                if (!data.autoLinked) saveDescriptionSuggestion(data.description);
+            });
+            renderTransactions();
+            if (currentRole === "wife") {
+                handleWifeExpenseSourceChange();
+                evaluateWifeLowAllowanceAndAlert(transactions, justSavedTx);
+            }
+            if (justSavedTx) {
+                notifyTransactionToTelegram(justSavedTx, targetOwnerForNotify || currentRole, wasEditingNotify);
+                checkAndSendAutoEndOfMonthReport();
+            }
+        }).catch((err) => {
+            console.error('Error getting documents:', err);
+            document.getElementById('transactionList').innerHTML = '<tr class="empty-row"><td colspan="5">មិនអាចផ្ទុកទិន្នន័យបានទេ។</td></tr>';
+        });
+    }
+
+    function loadWifeTransactionsForAdmin(justSavedTx = null, wasEditingNotify = false) {
+        if (currentRole !== "admin") return;
+
+        return db.collection('transactions')
+            .where('ownerRole', '==', 'wife')
+            .get()
+            .then((snapshot) => {
+                wifeTransactions = [];
+                snapshot.forEach((doc) => {
+                    wifeTransactions.push({ id: doc.id, ...doc.data() });
+                });
+                renderWifeReportForAdmin();
+                if (justSavedTx) {
+                    notifyTransactionToTelegram(justSavedTx, "wife", wasEditingNotify);
+                    checkAndSendAutoEndOfMonthReport();
+                }
+            })
+            .catch((err) => console.error('Error loading wife transactions:', err));
+    }
+
+    function toggleWifeReportView() {
+        const body = document.getElementById('wifeReportBody');
+        if (!body) return;
+        body.style.display = (body.style.display === 'none' || body.style.display === '') ? 'block' : 'none';
+        renderWifeReportForAdmin();
+    }
+
+    function renderWifeReportForAdmin() {
+        const tbody = document.getElementById('wifeExpenseList');
+        if (!tbody) return;
+
+        const selectedMonth = document.getElementById('filterMonth')?.value || '';
+        const titleEl = document.getElementById('wifeReportMonthTitle');
+        if (titleEl) titleEl.innerText = selectedMonth ? selectedMonth : 'គ្រប់ខែទាំងអស់';
+
+        const balances = computeWifeBalancesFromList(wifeTransactions);
+
+        const filtered = selectedMonth
+            ? wifeTransactions.filter(t => t.date && t.date.startsWith(selectedMonth))
+            : wifeTransactions;
+
+        filtered.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+        tbody.innerHTML = '';
+        if (filtered.length === 0) {
+            tbody.innerHTML = '<tr class="empty-row"><td colspan="5">មិនទាន់មានទិន្នន័យរបស់ប្រពន្ធសម្រាប់ខែនេះទេ។</td></tr>';
+        } else {
+            filtered.forEach((t) => {
+                const curr = t.currency || 'USD';
+                const amt = Number(t.amount) || 0;
+                let badgeHtml = '';
+                if (t.type === 'income') {
+                    badgeHtml = t.incomeCategory === 'salary'
+                        ? '<span class="badge badge-salary">💼 ប្រាក់ខែប្រពន្ធ (+)</span>'
+                        : '<span class="badge badge-wife">💖 លុយប្តីឱ្យ (+)</span>';
+                } else {
+                    badgeHtml = t.expenseSource === 'wife_salary'
+                        ? '<span class="badge badge-salary">ចំណាយ [ពីប្រាក់ខែ] (-)</span>'
+                        : '<span class="badge badge-unpaid">ចំណាយ [ពីលុយប្តីឱ្យ] (-)</span>';
+                }
+                const autoBadge = t.autoLinked ? ` <span class="badge badge-auto">ស្វ័យប្រវត្តិ</span>` : '';
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${t.date || '-'}</td>
+                    <td>${badgeHtml}${autoBadge}</td>
+                    <td>${t.description || '-'}</td>
+                    <td style="font-weight:700; color:${t.type === 'income' ? 'var(--income-color)' : 'var(--expense-color)'};">
+                        ${formatAmount(amt, curr, t.type)}
+                    </td>
+                    <td>
+                        <div class="btn-action-group">
+                            <button type="button" class="edit-btn" onclick="editWifeTransactionAsAdmin('${t.id}')">កែ</button>
+                            <button type="button" class="delete-btn" onclick="deleteWifeTransactionAsAdmin('${t.id}')">លុប</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        document.getElementById('wifeAdminHubRemUSD').innerText = balances.husbandRemUSD.toFixed(2);
+        document.getElementById('wifeAdminHubRemKHR').innerText = balances.husbandRemKHR.toLocaleString('en-US');
+        document.getElementById('wifeAdminSalRemUSD').innerText = balances.salaryRemUSD.toFixed(2);
+        document.getElementById('wifeAdminSalRemKHR').innerText = balances.salaryRemKHR.toLocaleString('en-US');
+        document.getElementById('wifeTotalOutUSD').innerText = balances.totalOutUSD.toFixed(2);
+        document.getElementById('wifeTotalOutKHR').innerText = balances.totalOutKHR.toLocaleString('en-US');
+    }
+
+    function editWifeTransactionAsAdmin(wifeTxId) {
+        if (currentRole !== "admin") return;
+        const item = wifeTransactions.find(t => t.id === wifeTxId);
+        if (!item) return;
+
+        switchRole('daily');
+        editingId = item.id;
+        editingTargetOwnerRole = "wife";
+        editingWifeUserId = item.userId || auth.currentUser?.uid || null;
+        editingWifeEmail = item.wifeEmail || WIFE_EMAIL;
+
+        document.getElementById('date').value = item.date || todayStr;
+        populateTypeSelectForRole("wife", item.type === 'income' ? (item.incomeCategory === 'salary' ? 'income_salary' : 'income_husband') : 'expense');
+        if (item.type === 'expense') {
+            document.getElementById('wifeExpenseSource').value = item.expenseSource || 'husband_money';
+        }
+        document.getElementById('currency').value = item.currency || 'USD';
+        document.getElementById('description').value = item.description || '';
+        document.getElementById('dailyAmount').value = item.amount || '';
+        document.getElementById('days').value = 1;
+        document.getElementById('durationSelect').value = 'custom';
+
+        document.getElementById('dailySaveBtn').innerText = 'រក្សាទុកការកែប្រតិបត្តិការរបស់ប្រពន្ធ';
+        showDailyEditingBanner(`💖 កំពុងកែប្រតិបត្តិការរបស់ប្រពន្ធ (${item.date || ''} — ${item.description || ''})`);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function deleteWifeTransactionAsAdmin(wifeTxId) {
+        if (currentRole !== "admin") return;
+        if (!confirm('តើអ្នកពិតជាចង់លុបប្រតិបត្តិការរបស់ប្រពន្ធនេះមែនទេ?')) return;
+
+        try {
+            await db.collection('transactions').doc(wifeTxId).delete();
+            if (editingId === wifeTxId) {
+                cancelDailyEdit();
+            }
+            loadWifeTransactionsForAdmin();
+        } catch (err) {
+            console.error('Error deleting wife transaction:', err);
+            alert('មិនអាចលុបប្រតិបត្តិការរបស់ប្រពន្ធបានទេ។');
+        }
+    }
+
+    async function syncWifeAllowanceToWifeAccount(adminTxDocId, txData) {
+        if (currentRole !== "admin") return;
+        const wifeDocId = `wife_from_admin_${adminTxDocId}`;
+
+        if (txData.type !== "wife") {
+            await db.collection('transactions').doc(wifeDocId).delete().catch(() => {});
+            await loadWifeTransactionsForAdmin();
+            return;
+        }
+
+        await db.collection('transactions').doc(wifeDocId).set({
+            userId: txData.userId,
+            ownerRole: "wife",
+            wifeEmail: WIFE_EMAIL,
+            date: txData.date,
+            type: "income",
+            incomeCategory: "husband_allowance",
+            description: `ចំណូលប្តីឱ្យលុយ៖ ${txData.description || "ឱ្យលុយប្រពន្ធ"}`,
+            amount: Number(txData.amount) || 0,
+            currency: txData.currency || "USD",
+            autoLinked: true,
+            sourceAdminTxId: adminTxDocId
+        });
+
+        await loadWifeTransactionsForAdmin();
+    }
+
+    function saveData(itemData) {
+        const user = auth.currentUser;
+        if (!user) return;
+
+        const targetOwner = editingTargetOwnerRole || currentRole;
+        const wasEditing = Boolean(editingId);
+        itemData.ownerRole = targetOwner;
+
+        if (targetOwner === "wife") {
+            itemData.userId = editingWifeUserId || user.uid;
+            itemData.wifeEmail = editingWifeEmail || (currentRole === "wife" ? user.email : WIFE_EMAIL);
+        } else {
+            itemData.userId = user.uid;
+        }
+
+        saveDescriptionSuggestion(itemData.description);
+
+        if (editingId) {
+            const docId = editingId;
+            const existingWifeDoc = wifeTransactions.find(w => w.id === docId);
+            if (targetOwner === "wife" && existingWifeDoc && existingWifeDoc.autoLinked) {
+                itemData.autoLinked = true;
+                itemData.sourceAdminTxId = existingWifeDoc.sourceAdminTxId || '';
+            }
+
+            db.collection('transactions').doc(docId).set(itemData).then(async () => {
+                const wasWifeEdit = (targetOwner === "wife");
+                cancelDailyEdit();
+                if (currentRole === "admin" && !wasWifeEdit) {
+                    await syncWifeAllowanceToWifeAccount(docId, itemData);
+                }
+                if (currentRole === "admin") {
+                    await loadWifeTransactionsForAdmin();
+                }
+                loadTransactionsFromFirestore(targetOwner === "wife" ? itemData : null, targetOwner, wasEditing);
+                if (currentRole === "admin" && !wasEditing) {
+                    notifyTransactionToTelegram(itemData, targetOwner, wasEditing);
+                    checkAndSendAutoEndOfMonthReport();
+                }
+            }).catch(err => console.error('Firebase update error:', err));
+        } else {
+            db.collection('transactions').add(itemData).then(async (docRef) => {
+                if (currentRole === "admin") {
+                    await syncWifeAllowanceToWifeAccount(docRef.id, itemData);
+                    await loadWifeTransactionsForAdmin();
+                }
+                loadTransactionsFromFirestore(targetOwner === "wife" ? itemData : null, targetOwner, false);
+                if (currentRole === "admin") {
+                    notifyTransactionToTelegram(itemData, targetOwner, false);
+                    checkAndSendAutoEndOfMonthReport();
+                }
+            }).catch(err => console.error('Firebase error:', err));
+        }
+    }
+
+    function formatAmount(amount, currency, type) {
+        const sign = type === 'income' ? '+' : '-';
+        if (currency === 'KHR') return `${sign}${Number(amount).toLocaleString('en-US')} ៛`;
+        return `${sign}$${Number(amount).toFixed(2)}`;
+    }
+
+    function showAllMonths() {
+        document.getElementById('filterMonth').value = '';
+        renderTransactions();
+        if (currentRole === "admin") renderWifeReportForAdmin();
+    }
+
+    function toggleTransactionTable() {
+        const section = document.getElementById('transactionSection');
+        const btn = document.getElementById('toggleTableBtn');
+        if (section.style.display === 'none' || section.style.display === '') {
+            section.style.display = 'block';
+            btn.innerText = 'លាក់ប្រវត្តិប្រតិបត្តិការ';
+        } else {
+            section.style.display = 'none';
+            btn.innerText = 'បង្ហាញប្រវត្តិប្រតិបត្តិការ';
+        }
+    }
+
+    function renderTransactions() {
+        const list = document.getElementById('transactionList');
+        const selectedMonth = document.getElementById('filterMonth').value;
+        const reportTitle = document.getElementById('reportTitle');
+        list.innerHTML = '';
+
+        reportTitle.innerText = selectedMonth ? selectedMonth : 'គ្រប់ខែទាំងអស់';
+
+        let incomeUSD = 0, incomeKHR = 0;
+        let expenseUSD = 0, expenseKHR = 0;
+        let wifeUSD = 0, wifeKHR = 0;
+
+        const filtered = selectedMonth
+            ? transactions.filter(t => t.date && t.date.startsWith(selectedMonth))
+            : transactions;
+
+        filtered.sort((a, b) => b.date.localeCompare(a.date));
+
+        if (filtered.length === 0) {
+            list.innerHTML = '<tr class="empty-row"><td colspan="5">មិនទាន់មានទិន្នន័យសម្រាប់ខែនេះទេ។</td></tr>';
+        } else {
+            filtered.forEach((t) => {
+                const curr = t.currency || 'USD';
+                const amt = Number(t.amount) || 0;
+                const isWife = t.type === 'wife' || (t.description && t.description.includes('ប្រពន្ធ') && t.type === 'expense');
+
+                if (t.type === 'income') {
+                    if (curr === 'KHR') incomeKHR += amt;
+                    else incomeUSD += amt;
+                } else {
+                    if (curr === 'KHR') expenseKHR += amt;
+                    else expenseUSD += amt;
+
+                    if (isWife) {
+                        if (curr === 'KHR') wifeKHR += amt;
+                        else wifeUSD += amt;
+                    }
+                }
+
+                let typeLabel = '';
+                if (currentRole === 'wife') {
+                    if (t.type === 'income') {
+                        typeLabel = t.incomeCategory === 'salary'
+                            ? '<span class="badge badge-salary">💼 ប្រាក់ខែ (+)</span>'
+                            : '<span class="badge badge-wife">💖 លុយប្តីឱ្យ (+)</span>';
+                    } else {
+                        typeLabel = t.expenseSource === 'wife_salary'
+                            ? '<span class="badge badge-salary">ចំណាយ [ពីប្រាក់ខែ] (-)</span>'
+                            : '<span class="badge badge-unpaid">ចំណាយ [ពីលុយប្តីឱ្យ] (-)</span>';
+                    }
+                } else {
+                    typeLabel = t.type === 'income'
+                        ? 'ចំណូល'
+                        : (isWife ? '<span class="badge badge-wife">💖 ឱ្យលុយប្រពន្ធ</span>' : 'ចំណាយ');
+                }
+
+                if (t.autoLinked) {
+                    typeLabel += ` <span class="badge badge-auto">ស្វ័យប្រវត្តិ</span>`;
+                }
+
+                const canEdit = !t.autoLinked || currentRole === "wife";
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${t.date}</td>
+                    <td>${typeLabel}</td>
+                    <td>${t.description}</td>
+                    <td style="color: ${t.type === 'income' ? 'var(--income-color)' : 'var(--expense-color)'}; font-weight: 700;">
+                        ${formatAmount(amt, curr, t.type)}
+                    </td>
+                    <td>
+                        <div class="btn-action-group">
+                            ${canEdit ? `<button class="edit-btn" onclick="editTransaction('${t.id}')">កែ</button>` : ''}
+                            <button class="delete-btn" onclick="deleteTransaction('${t.id}')">លុប</button>
+                        </div>
+                    </td>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        if (currentRole === "wife") {
+            const wBal = computeWifeBalancesFromList(transactions);
+            document.getElementById('wifeHusbandRemUSD').innerText = wBal.husbandRemUSD.toFixed(2);
+            document.getElementById('wifeHusbandRemKHR').innerText = wBal.husbandRemKHR.toLocaleString('en-US');
+            document.getElementById('wifeSalaryRemUSD').innerText = wBal.salaryRemUSD.toFixed(2);
+            document.getElementById('wifeSalaryRemKHR').innerText = wBal.salaryRemKHR.toLocaleString('en-US');
+            document.getElementById('wifeSpentTotalUSD').innerText = wBal.totalOutUSD.toFixed(2);
+            document.getElementById('wifeSpentTotalKHR').innerText = wBal.totalOutKHR.toLocaleString('en-US');
+        } else {
+            const balUSD = incomeUSD - expenseUSD;
+            const balKHR = incomeKHR - expenseKHR;
+            document.getElementById('totalIncomeUSD').innerText = incomeUSD.toFixed(2);
+            document.getElementById('totalIncomeKHR').innerText = incomeKHR.toLocaleString('en-US');
+            document.getElementById('totalExpenseUSD').innerText = expenseUSD.toFixed(2);
+            document.getElementById('totalExpenseKHR').innerText = expenseKHR.toLocaleString('en-US');
+            document.getElementById('totalWifeUSD').innerText = wifeUSD.toFixed(2);
+            document.getElementById('totalWifeKHR').innerText = wifeKHR.toLocaleString('en-US');
+            document.getElementById('balanceUSD').innerText = balUSD.toFixed(2);
+            document.getElementById('balanceKHR').innerText = balKHR.toLocaleString('en-US');
+            renderWifeReportForAdmin();
+        }
+    }
+
+    function addTransaction() {
+        const date = document.getElementById('date').value;
+        const rawType = document.getElementById('type').value;
+        let description = document.getElementById('description').value.trim();
+        const dailyAmount = parseFloat(document.getElementById('dailyAmount').value);
+        const days = parseInt(document.getElementById('days').value);
+        const currency = document.getElementById('currency').value;
+
+        let type = rawType;
+        let incomeCategory = null;
+        let expenseSource = null;
+
+        if (rawType === 'income_husband') {
+            type = 'income';
+            incomeCategory = 'husband_allowance';
+        } else if (rawType === 'income_salary') {
+            type = 'income';
+            incomeCategory = 'salary';
+            if (!description) description = 'ប្រាក់ខែ';
+        } else if (rawType === 'wife') {
+            if (!description) description = 'ឱ្យលុយប្រពន្ធ';
+        } else if (rawType === 'expense' && currentRole === 'wife') {
+            expenseSource = document.getElementById('wifeExpenseSource')?.value || 'husband_money';
+        }
+
+        if (!date || !description || isNaN(dailyAmount) || dailyAmount <= 0 || isNaN(days) || days <= 0) {
+            alert('សូមបញ្ចូលព័ត៌មានទឹកប្រាក់ និងចំនួនថ្ងៃឱ្យបានត្រឹមត្រូវ');
+            return;
+        }
+
+        const amount = dailyAmount * days;
+        const newItem = { date, type, description, amount, currency };
+        if (incomeCategory) newItem.incomeCategory = incomeCategory;
+        if (expenseSource) newItem.expenseSource = expenseSource;
+
+        saveData(newItem);
+
+        document.getElementById('filterMonth').value = date.substring(0, 7);
+        if (!editingId) {
+            document.getElementById('dailyAmount').value = '';
+            document.getElementById('days').value = '1';
+            document.getElementById('durationSelect').value = 'custom';
+            document.getElementById('description').value = '';
+        }
+    }
+
+    function editTransaction(id) {
+        const item = transactions.find(t => t.id === id);
+        if (!item) return;
+
+        editingId = id;
+        editingTargetOwnerRole = currentRole;
+        editingWifeUserId = item.userId || null;
+        editingWifeEmail = item.wifeEmail || null;
+
+        document.getElementById('date').value = item.date;
+        let selectVal = item.type;
+        if (currentRole === 'wife') {
+            if (item.type === 'income') {
+                selectVal = item.incomeCategory === 'salary' ? 'income_salary' : 'income_husband';
+            } else {
+                selectVal = 'expense';
+            }
+        }
+        populateTypeSelectForRole(currentRole, selectVal);
+        if (currentRole === 'wife' && item.type === 'expense') {
+            document.getElementById('wifeExpenseSource').value = item.expenseSource || 'husband_money';
+        }
+        document.getElementById('description').value = item.description;
+        document.getElementById('dailyAmount').value = item.amount;
+        document.getElementById('days').value = 1; 
+        document.getElementById('durationSelect').value = 'custom';
+        document.getElementById('currency').value = item.currency || 'USD';
+
+        document.getElementById('dailySaveBtn').innerText = 'ធ្វើបច្ចុប្បន្នភាពទិន្នន័យ';
+        showDailyEditingBanner(`✏️ កំពុងកែប្រតិបត្តិការ (${item.date || ''} — ${item.description || ''})`);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function deleteTransaction(id) {
+        if (!confirm('តើអ្នកពិតជាចង់លុបប្រតិបត្តិការនេះមែនទេ?')) return;
+        await db.collection('transactions').doc(id).delete().catch(() => {});
+        await db.collection('transactions').doc(`wife_from_admin_${id}`).delete().catch(() => {});
+        if (editingId === id) {
+            cancelDailyEdit();
+        }
+        loadTransactionsFromFirestore();
+        if (currentRole === "admin") loadWifeTransactionsForAdmin();
+    }
+
+    /* ================= SUPPLIER DEBT / PAYMENT TRACKER (FOR VIEWING ONLY) ================= */
+    function computeFormPurchaseTotalDue() {
+        const category = document.getElementById('tradeCategory').value;
+        const buy = parseFloat(document.getElementById('buyPrice').value) || 0;
+        const repair = parseFloat(document.getElementById('repairCost').value) || 0;
+        const qty = (category === 'item') ? Math.max(1, parseInt(document.getElementById('itemQty').value) || 1) : 1;
+        return (buy + repair) * qty;
+    }
+
+    function handleSupplierPayStatusChange() {
+        const status = document.getElementById('supplierPayStatus').value;
+        const dueTotal = computeFormPurchaseTotalDue();
+        const amtInput = document.getElementById('supplierPayAmount');
+        const labelEl = document.getElementById('supplierPayAmountLabel');
+
+        if (status === 'paid') {
+            labelEl.innerText = 'ទឹកប្រាក់ដែលបានទូទាត់រួច៖';
+            if (!amtInput.value || parseFloat(amtInput.value) === 0) {
+                amtInput.value = dueTotal > 0 ? dueTotal : '';
+            }
+        } else {
+            labelEl.innerText = 'ទឹកប្រាក់ជំពាក់ / ត្រូវទូទាត់៖';
+            if (!amtInput.value && dueTotal > 0) {
+                amtInput.value = dueTotal;
+            }
+        }
+        updateSupplierPayUI();
+    }
+
+    function updateSupplierPayUI() {
+        const curr = document.getElementById('tradeCurrency').value;
+        const status = document.getElementById('supplierPayStatus').value;
+        const dueTotal = computeFormPurchaseTotalDue();
+        const rawAmt = parseFloat(document.getElementById('supplierPayAmount').value);
+        const payAmt = isNaN(rawAmt) ? dueTotal : Math.max(0, rawAmt);
+
+        document.getElementById('supplierTotalDueDisplay').innerText = formatMoneyRaw(dueTotal, curr);
+
+        const summaryField = document.getElementById('supplierPaySummaryField');
+        if (status === 'paid') {
+            summaryField.value = `ទូទាត់រួច៖ ${formatMoneyRaw(payAmt, curr)} (កត់ទុកមើល)`;
+            summaryField.style.color = '#15803d';
+        } else {
+            summaryField.value = `ជំពាក់គេ៖ ${formatMoneyRaw(payAmt, curr)} (សរុប ${formatMoneyRaw(dueTotal, curr)})`;
+            summaryField.style.color = '#b91c1c';
+        }
+
+        updateTradeProfitPreview();
+    }
+
+    /* ================= BUYER LOTS: LATEST ONE SHOWN WHEN ADDING, SHOW ALL ON CLICK ================= */
+    function toggleItemBuyerSection() {
+        const inner = document.getElementById('itemBuyerInnerContent');
+        if (!inner) return;
+        const isHidden = (inner.style.display === 'none' || inner.style.display === '');
+        inner.style.display = isHidden ? 'block' : 'none';
+        updateStockAndProfitUI();
+    }
+
+    function toggleShowAllBuyerLots() {
+        showAllBuyerLotsMode = !showAllBuyerLotsMode;
+        applyBuyerLotVisibility();
+    }
+
+    function applyBuyerLotVisibility() {
+        const cards = Array.from(document.querySelectorAll('#buyerLotsContainer .buyer-lot-card'));
+        const toggleBtn = document.getElementById('toggleAllBuyersBtn');
+        const statusEl = document.getElementById('buyerLotsViewStatus');
+        const total = cards.length;
+
+        if (toggleBtn) {
+            toggleBtn.innerText = showAllBuyerLotsMode
+                ? `🙈 លាក់អ្នកទិញមុនៗ (បង្ហាញតែចុងក្រោយ ១ នាក់)`
+                : `👁️ បង្ហាញអ្នកទិញទាំងអស់ (${total})`;
+        }
+
+        if (total === 0) {
+            if (statusEl) statusEl.innerText = 'មិនទាន់មានអ្នកទិញទំនិញទេ (ចុចបន្ថែមអ្នកទិញថ្មី)';
+            return;
+        }
+
+        cards.forEach((card, idx) => {
+            const isLast = (idx === total - 1);
+            card.style.display = (showAllBuyerLotsMode || isLast) ? 'block' : 'none';
+        });
+
+        if (statusEl) {
+            if (showAllBuyerLotsMode) {
+                statusEl.innerText = `កំពុងបង្ហាញអ្នកទិញទាំងអស់ (${total} នាក់)`;
+            } else {
+                statusEl.innerText = `កំពុងបង្ហាញអ្នកទិញចុងក្រោយតែ ១ នាក់ (លាក់ ${Math.max(0, total - 1)} នាក់មុន)`;
+            }
+        }
+    }
+
+    function handleLotPayStatusChange(selectEl) {
+        const card = selectEl.closest('.buyer-lot-card');
+        if (!card) return;
+        const debtInput = card.querySelector('.lot-debt-amount');
+        const qty = Math.max(0, parseInt(card.querySelector('.lot-qty')?.value) || 0);
+        const unitSell = Math.max(0, parseFloat(card.querySelector('.lot-sell-price')?.value) || 0);
+        const lotTotal = qty * unitSell;
+
+        if (selectEl.value === 'paid') {
+            if (debtInput) debtInput.value = '0';
+        } else {
+            if (debtInput && (!debtInput.value || parseFloat(debtInput.value) === 0) && lotTotal > 0) {
+                debtInput.value = lotTotal;
+            }
+        }
+    }
+
+    function addBuyerLotRow(data = {}, focusNewestOnly = true) {
+        const inner = document.getElementById('itemBuyerInnerContent');
+        if (inner) inner.style.display = 'block';
+
+        if (focusNewestOnly) {
+            showAllBuyerLotsMode = false;
+        }
+
+        const container = document.getElementById('buyerLotsContainer');
+        const card = document.createElement('div');
+        card.className = 'buyer-lot-card';
+        const lotIndex = container.children.length + 1;
+
+        const nameVal = data.name || '';
+        const phoneVal = data.phone || '';
+        const locVal = data.location || '';
+        const qtyVal = data.qty !== undefined ? data.qty : 1;
+        const unitSellVal = data.unitSellPrice !== undefined ? data.unitSellPrice : '';
+        const statusVal = data.status || 'packing';
+        const payStatusVal = data.payStatus || 'unpaid';
+        const debtAmountVal = data.debtAmount !== undefined ? data.debtAmount : '';
+        const payNoteVal = data.payNote || '';
+
+        card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="color:#6d28d9; font-size:13.5px;">👤 ព័ត៌មានអ្នកទិញទំនិញ #${lotIndex}</strong>
+                <button type="button" class="mini-del-btn" onclick="removeBuyerLotRow(this)">លុបអ្នកទិញនេះ</button>
+            </div>
+            <div class="row-3">
+                <div class="form-group" style="margin-bottom:8px;">
+                    <label>ឈ្មោះអ្នកទិញ៖</label>
+                    <input type="text" class="lot-name" value="${nameVal}" placeholder="ឈ្មោះអ្នកទិញ">
+                </div>
+                <div class="form-group" style="margin-bottom:8px;">
+                    <label>លេខទូរសព្ទអ្នកទិញ៖</label>
+                    <input type="tel" class="lot-phone" value="${phoneVal}" placeholder="លេខទូរសព្ទ">
+                </div>
+                <div class="form-group" style="margin-bottom:8px;">
+                    <label>ទីតាំងរបស់អ្នកទិញ៖</label>
+                    <input type="text" class="lot-location" value="${locVal}" placeholder="ភ្នំពេញ / ខេត្ត...">
+                </div>
+            </div>
+            <div class="row-3">
+                <div class="form-group" style="margin-bottom:0;">
+                    <label>ចំនួនដែលអ្នកទិញយក៖</label>
+                    <input type="number" class="lot-qty" value="${qtyVal}" min="0" step="1" oninput="updateStockAndProfitUI()">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label>តម្លៃលក់ចេញ (ក្នុង ១ ទំនិញ)៖</label>
+                    <input type="number" class="lot-sell-price" value="${unitSellVal}" min="0" step="any" placeholder="0" oninput="updateStockAndProfitUI()">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label>ស្ថានភាពផ្ញើ (កាត់ស្តុកអូតូ)៖</label>
+                    <select class="lot-status" onchange="updateStockAndProfitUI()">
+                        <option value="packing" ${statusVal === 'packing' ? 'selected' : ''}>📦 កំពុងវេចខ្ចប់ (មិនទាន់កាត់ស្តុក)</option>
+                        <option value="sent" ${statusVal === 'sent' ? 'selected' : ''}>✅ បានផ្ញើទៅដល់ដៃអតិថិជន (កាត់ស្តុក)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="buyer-lot-pay-strip">
+                <div class="row-3">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>ស្ថានភាពទូទាត់អ្នកទិញ៖</label>
+                        <select class="lot-pay-status" onchange="handleLotPayStatusChange(this)">
+                            <option value="unpaid" ${payStatusVal === 'unpaid' ? 'selected' : ''}>⏳ មិនទាន់ទូទាត់ (ជំពាក់យើង)</option>
+                            <option value="paid" ${payStatusVal === 'paid' ? 'selected' : ''}>✅ ទូទាត់រួច</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>ទឹកប្រាក់អ្នកទិញជំពាក់យើង៖</label>
+                        <input type="number" class="lot-debt-amount" value="${debtAmountVal}" min="0" step="any" placeholder="0">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>Note ចំណាំពីការជំពាក់/ទូទាត់៖</label>
+                        <input type="text" class="lot-pay-note" value="${payNoteVal}" placeholder="ឧ. ជំពាក់ ២ថ្ងៃទៀតបង់...">
+                    </div>
+                </div>
+            </div>
+        `;
+        container.appendChild(card);
+        refreshLotNumbers();
+        applyBuyerLotVisibility();
+        updateStockAndProfitUI();
+    }
+
+    function removeBuyerLotRow(btn) {
+        const card = btn.closest('.buyer-lot-card');
+        if (card) card.remove();
+        refreshLotNumbers();
+        applyBuyerLotVisibility();
+        updateStockAndProfitUI();
+    }
+
+    function refreshLotNumbers() {
+        const cards = document.querySelectorAll('#buyerLotsContainer .buyer-lot-card');
+        cards.forEach((c, i) => {
+            const strong = c.querySelector('strong');
+            if (strong) strong.textContent = `👤 ព័ត៌មានអ្នកទិញទំនិញ #${i + 1}`;
+        });
+    }
+
+    function collectBuyerLotsFromForm() {
+        const cards = document.querySelectorAll('#buyerLotsContainer .buyer-lot-card');
+        const lots = [];
+        cards.forEach((c) => {
+            const name = c.querySelector('.lot-name').value.trim();
+            const phone = c.querySelector('.lot-phone').value.trim();
+            const location = c.querySelector('.lot-location').value.trim();
+            const qty = Math.max(0, parseInt(c.querySelector('.lot-qty').value) || 0);
+            const unitSellPrice = Math.max(0, parseFloat(c.querySelector('.lot-sell-price').value) || 0);
+            const status = c.querySelector('.lot-status').value || 'packing';
+            const payStatus = c.querySelector('.lot-pay-status')?.value || 'unpaid';
+            const debtAmount = Math.max(0, parseFloat(c.querySelector('.lot-debt-amount')?.value) || 0);
+            const payNote = (c.querySelector('.lot-pay-note')?.value || '').trim();
+
+            lots.push({ name, phone, location, qty, unitSellPrice, status, payStatus, debtAmount, payNote });
+        });
+        return lots;
+    }
+
+    function computeItemStockStats(boughtQty, lots) {
+        const totalBought = Math.max(1, parseInt(boughtQty) || 1);
+        let sentQty = 0;
+        let packingQty = 0;
+        let sentRevenue = 0;
+
+        (Array.isArray(lots) ? lots : []).forEach((lot) => {
+            const q = Math.max(0, parseInt(lot.qty) || 0);
+            const uPrice = Math.max(0, Number(lot.unitSellPrice) || 0);
+            if (lot.status === 'sent') {
+                sentQty += q;
+                sentRevenue += q * uPrice;
+            } else {
+                packingQty += q;
+            }
+        });
+
+        const remainingQty = totalBought - sentQty;
+        return { totalBought, sentQty, packingQty, remainingQty, sentRevenue };
+    }
+
+    function updateStockAndProfitUI() {
+        const boughtQty = Math.max(1, parseInt(document.getElementById('itemQty').value) || 1);
+        const lots = collectBuyerLotsFromForm();
+        const stats = computeItemStockStats(boughtQty, lots);
+
+        document.getElementById('stockBoughtDisplay').innerText = stats.totalBought;
+        document.getElementById('stockSentDisplay').innerText = stats.sentQty;
+        document.getElementById('stockPackingDisplay').innerText = stats.packingQty;
+
+        const remEl = document.getElementById('stockRemainingDisplay');
+        remEl.innerText = stats.remainingQty;
+        remEl.style.color = stats.remainingQty < 0 ? '#e11d48' : '#2563eb';
+
+        applyBuyerLotVisibility();
+        updateSupplierPayUI();
+    }
+
+    function toggleTradeTableSection() {
+        const sec = document.getElementById('tradeListSection');
+        if (!sec) return;
+        sec.style.display = (sec.style.display === 'none' || sec.style.display === '') ? 'block' : 'none';
+    }
+
+    /* ================= BUY & SELL CARS + BUYER INFO + ITEMS LOGIC ================= */
+    function handleTradeCategoryChange() {
+        const cat = document.getElementById('tradeCategory').value;
+        const carBox = document.getElementById('carBuyerFields');
+        const itemBox = document.getElementById('itemBuyerFields');
+        const itemInner = document.getElementById('itemBuyerInnerContent');
+        const carSpecsRow = document.getElementById('carExtraSpecsRow');
+        const carToggleBtn = document.getElementById('carBuyerToggleBtn');
+        const itemToggleBtn = document.getElementById('itemBuyerToggleBtn');
+        const heading = document.getElementById('buyerBoxHeading');
+        const qtyGroup = document.getElementById('itemQtyGroup');
+        const carSellGroup = document.getElementById('carSellPriceGroup');
+        const targetWrapper = document.getElementById('previewTargetWrapper');
+
+        if (cat === 'car') {
+            heading.innerText = '🚗 ព័ត៌មានអ្នកទិញឡាន (លក់ចេញទៅឱ្យ)';
+            carBox.style.display = 'block';
+            itemBox.style.display = 'none';
+            if (carSpecsRow) carSpecsRow.style.display = 'grid';
+            carToggleBtn.style.display = 'inline-block';
+            itemToggleBtn.style.display = 'none';
+            qtyGroup.style.display = 'none';
+            carSellGroup.style.display = 'block';
+            targetWrapper.style.display = 'inline';
+            document.getElementById('buyPriceLabel').innerText = 'តម្លៃទិញចូលឡាន៖';
+            document.getElementById('repairCostLabel').innerText = 'ចំណាយជួសជុល/បន្ថែម៖';
+            document.getElementById('sellPriceLabel').innerText = 'តម្លៃលក់ចេញឡាន៖';
+        } else {
+            heading.innerText = '📦 ព័ត៌មានអ្នកទិញទំនិញ / របស់ផ្សេងៗ';
+            carBox.style.display = 'none';
+            itemBox.style.display = 'block';
+            if (itemInner) itemInner.style.display = 'none';
+            if (carSpecsRow) carSpecsRow.style.display = 'none';
+            carToggleBtn.style.display = 'none';
+            itemToggleBtn.style.display = 'inline-block';
+            qtyGroup.style.display = 'block';
+            carSellGroup.style.display = 'none';
+            targetWrapper.style.display = 'none';
+            document.getElementById('buyPriceLabel').innerText = 'តម្លៃទិញចូល (ក្នុង ១ ទំនិញ)៖';
+            document.getElementById('repairCostLabel').innerText = 'ចំណាយបន្ថែម (ក្នុង ១ ទំនិញ)៖';
+            updateStockAndProfitUI();
+        }
+        populateSavedTradeItemsDropdown();
+        updateSupplierPayUI();
+    }
+
+    function stepItemQty(delta) {
+        const inp = document.getElementById('itemQty');
+        const current = parseInt(inp.value) || 1;
+        inp.value = Math.max(1, current + delta);
+        updateStockAndProfitUI();
+    }
+
+    function toggleCarBuyerFields() {
+        const carBox = document.getElementById('carBuyerFields');
+        carBox.style.display = (carBox.style.display === 'none') ? 'block' : 'none';
+    }
+
+    function handleImageUpload(event, type) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const maxW = 800;
+                const scale = Math.min(1, maxW / img.width);
+                canvas.width = img.width * scale;
+                canvas.height = img.height * scale;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                const compressedBase64 = canvas.toDataURL('image/jpeg', 0.72);
+
+                if (type === 'invoice') {
+                    currentInvoiceBase64 = compressedBase64;
+                    const prev = document.getElementById('invoicePreviewImg');
+                    prev.src = compressedBase64;
+                    prev.style.display = 'block';
+                } else {
+                    currentIdCardBase64 = compressedBase64;
+                    const prev = document.getElementById('idCardPreviewImg');
+                    prev.src = compressedBase64;
+                    prev.style.display = 'block';
+                }
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function formatMoneyRaw(val, curr) {
+        if (curr === 'KHR') return `${Number(val).toLocaleString('en-US')} ៛`;
+        return `$${Number(val).toFixed(2)}`;
+    }
+
+    function getRepairLogsTotal(t) {
+        const logs = Array.isArray(t.repairLogs) ? t.repairLogs : [];
+        return logs.reduce((sum, r) => sum + (Number(r.cost) || 0), 0);
+    }
+
+    function getEffectiveRepairCost(t) {
+        const logsSum = getRepairLogsTotal(t);
+        const manualRepair = Number(t.repairCost) || 0;
+        return logsSum > 0 ? logsSum : manualRepair;
+    }
+
+    function getTradeUnitCost(t) {
+        return (Number(t.buyPrice) || 0) + (t.category === 'item' ? (Number(t.repairCost) || 0) : getEffectiveRepairCost(t));
+    }
+
+    function getTradeTotalCost(t) {
+        if (t.category === 'item') {
+            const qty = Math.max(1, parseInt(t.quantity) || 1);
+            return getTradeUnitCost(t) * qty;
+        }
+        return getTradeUnitCost(t);
+    }
+
+    function getTradeTotalSell(t) {
+        if (t.category === 'item') {
+            const stats = computeItemStockStats(t.quantity, t.buyerLots);
+            return stats.sentRevenue;
+        }
+        return Math.max(0, Number(t.sellPrice) || 0);
+    }
+
+    function getTradeProfitOnly(t) {
+        if (t.category === 'item') {
+            const stats = computeItemStockStats(t.quantity, t.buyerLots);
+            if (stats.sentQty <= 0) return null;
+            const unitCost = getTradeUnitCost(t);
+            const profit = (Array.isArray(t.buyerLots) ? t.buyerLots : [])
+                .filter(lot => lot.status === 'sent')
+                .reduce((sum, lot) => {
+                    const q = Math.max(0, parseInt(lot.qty) || 0);
+                    const uPrice = Math.max(0, Number(lot.unitSellPrice) || 0);
+                    return sum + ((uPrice - unitCost) * q);
+                }, 0);
+            return Math.max(0, profit);
+        }
+        const sell = Number(t.sellPrice) || 0;
+        if (sell <= 0) return null;
+        return Math.max(0, sell - getTradeTotalCost(t));
+    }
+
+    function getTradeRawDiff(t) {
+        if (t.category === 'item') {
+            const stats = computeItemStockStats(t.quantity, t.buyerLots);
+            if (stats.sentQty <= 0) return null;
+            const unitCost = getTradeUnitCost(t);
+            return (Array.isArray(t.buyerLots) ? t.buyerLots : [])
+                .filter(lot => lot.status === 'sent')
+                .reduce((sum, lot) => {
+                    const q = Math.max(0, parseInt(lot.qty) || 0);
+                    const uPrice = Math.max(0, Number(lot.unitSellPrice) || 0);
+                    return sum + ((uPrice - unitCost) * q);
+                }, 0);
+        }
+        const sell = Number(t.sellPrice) || 0;
+        if (sell <= 0) return null;
+        return sell - getTradeTotalCost(t);
+    }
+
+    function updateTradeProfitPreview() {
+        const category = document.getElementById('tradeCategory').value;
+        const curr = document.getElementById('tradeCurrency').value;
+        const buy = parseFloat(document.getElementById('buyPrice').value) || 0;
+        const repair = parseFloat(document.getElementById('repairCost').value) || 0;
+        const unitCost = buy + repair;
+
+        if (category === 'item') {
+            const boughtQty = Math.max(1, parseInt(document.getElementById('itemQty').value) || 1);
+            const lots = collectBuyerLotsFromForm();
+            const stats = computeItemStockStats(boughtQty, lots);
+
+            document.getElementById('previewTotalCost').innerText = `${formatMoneyRaw(unitCost, curr)} / ១ (សរុប ${formatMoneyRaw(unitCost * stats.totalBought, curr)})`;
+            const profitEl = document.getElementById('previewNetProfit');
+
+            if (stats.sentQty <= 0) {
+                profitEl.innerText = stats.packingQty > 0 ? `កំពុងវេចខ្ចប់ ${stats.packingQty} (មិនទាន់ផ្ញើ)` : 'មិនទាន់ផ្ញើចេញ';
+                profitEl.style.color = '#c2410c';
+            } else {
+                const rawDiff = lots
+                    .filter(l => l.status === 'sent')
+                    .reduce((s, l) => s + (((parseFloat(l.unitSellPrice) || 0) - unitCost) * (parseInt(l.qty) || 0)), 0);
+                if (rawDiff >= 0) {
+                    profitEl.innerText = `ចំណេញ +${formatMoneyRaw(rawDiff, curr)} (ចូលចំណូល)`;
+                    profitEl.style.color = '#059669';
+                } else {
+                    profitEl.innerText = `មិនចំណេញ (លក់ក្រោមថ្លៃដើម ${formatMoneyRaw(Math.abs(rawDiff), curr)})`;
+                    profitEl.style.color = '#e11d48';
+                }
+            }
+            return;
+        }
+
+        const sellVal = document.getElementById('sellPrice').value;
+        const sell = parseFloat(sellVal) || 0;
+        document.getElementById('previewTotalCost').innerText = formatMoneyRaw(unitCost, curr);
+        document.getElementById('previewTargetSell').innerText = formatMoneyRaw(unitCost, curr);
+
+        const profitEl = document.getElementById('previewNetProfit');
+        if (!sellVal || sell <= 0) {
+            profitEl.innerText = 'មិនទាន់លក់';
+            profitEl.style.color = '#b45309';
+        } else {
+            const diff = sell - unitCost;
+            if (diff >= 0) {
+                profitEl.innerText = `ចំណេញ +${formatMoneyRaw(diff, curr)} (ចូលចំណូល)`;
+                profitEl.style.color = '#059669';
+            } else {
+                profitEl.innerText = `មិនចំណេញ (ក្រោមថ្លៃដើម ${formatMoneyRaw(Math.abs(diff), curr)})`;
+                profitEl.style.color = '#e11d48';
+            }
+        }
+    }
+
+    async function addCarRepairEntryInModal(carId) {
+        const user = auth.currentUser;
+        if (!user) return;
+
+        const date = document.getElementById('modalRepairDate').value || todayStr;
+        const title = document.getElementById('modalRepairTitle').value.trim();
+        const cost = parseFloat(document.getElementById('modalRepairCost').value);
+        const note = document.getElementById('modalRepairNote').value.trim();
+
+        if (!title || isNaN(cost) || cost < 0) {
+            return alert('សូមបញ្ចូលមុខជួសជុល និងតម្លៃជួសជុលឱ្យបានត្រឹមត្រូវ!');
+        }
+
+        const car = trades.find(t => t.id === carId);
+        if (!car) return;
+
+        const existingLogs = Array.isArray(car.repairLogs) ? [...car.repairLogs] : [];
+        if (existingLogs.length === 0 && (Number(car.repairCost) || 0) > 0) {
+            existingLogs.push({
+                date: car.buyDate || car.date || todayStr,
+                title: 'ជួសជុលដើម',
+                cost: Number(car.repairCost),
+                note: car.note || ''
+            });
+        }
+
+        existingLogs.push({ date, title, cost, note });
+        const newTotalRepair = existingLogs.reduce((s, r) => s + (Number(r.cost) || 0), 0);
+
+        const updatedCar = {
+            ...car,
+            repairLogs: existingLogs,
+            repairCost: newTotalRepair
+        };
+        delete updatedCar.id;
+
+        try {
+            await db.collection('trades').doc(carId).set(updatedCar);
+            await syncTradeToDailyTransactions(carId, updatedCar, user.uid);
+            await loadTradesFromFirestore();
+            loadTransactionsFromFirestore();
+            openCarInfoModal(carId, false);
+        } catch (err) {
+            console.error('Add repair error:', err);
+            alert('មិនអាចរក្សាទុកមុខជួសជុលបានទេ។');
+        }
+    }
+
+    async function deleteCarRepairEntryInModal(carId, index) {
+        const user = auth.currentUser;
+        if (!user || !confirm('លុបមុខជួសជុលនេះចេញ?')) return;
+
+        const car = trades.find(t => t.id === carId);
+        if (!car || !Array.isArray(car.repairLogs)) return;
+
+        const logs = [...car.repairLogs];
+        logs.splice(index, 1);
+        const newTotalRepair = logs.reduce((s, r) => s + (Number(r.cost) || 0), 0);
+
+        const updatedCar = { ...car, repairLogs: logs, repairCost: newTotalRepair };
+        delete updatedCar.id;
+
+        try {
+            await db.collection('trades').doc(carId).set(updatedCar);
+            await syncTradeToDailyTransactions(carId, updatedCar, user.uid);
+            await loadTradesFromFirestore();
+            loadTransactionsFromFirestore();
+            openCarInfoModal(carId, false);
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
+    function toggleTradeAlertPanel() {
+        const panel = document.getElementById('tradeAlertPanel');
+        if (panel.style.display === 'none' || panel.style.display === '') {
+            panel.style.display = 'block';
+            buildTradeAlerts();
+        } else {
+            panel.style.display = 'none';
+        }
+    }
+
+    function buildTradeAlerts() {
+        const box = document.getElementById('tradeAlertContent');
+        if (!trades || trades.length === 0) {
+            box.innerHTML = '<div class="alert-item">មិនទាន់មានទិន្នន័យឡាន ឬទំនិញដើម្បីធ្វើ Alert នៅឡើយទេ។</div>';
+            return;
+        }
+
+        let html = '';
+        trades.forEach((t) => {
+            const curr = t.currency || 'USD';
+            const isItem = t.category === 'item';
+            const profitOnly = getTradeProfitOnly(t);
+            const rawDiff = getTradeRawDiff(t);
+            const totalCost = getTradeTotalCost(t);
+            const specText = [t.carBrand, t.carPlate].filter(Boolean).join(' | ');
+
+            if (isItem) {
+                const stats = computeItemStockStats(t.quantity, t.buyerLots);
+                (Array.isArray(t.buyerLots) ? t.buyerLots : []).forEach((lot, idx) => {
+                    if (lot.payStatus !== 'paid') {
+                        const fallbackDebt = (Number(lot.debtAmount) > 0)
+                            ? Number(lot.debtAmount)
+                            : ((Number(lot.qty) || 0) * (Number(lot.unitSellPrice) || 0));
+                        html += `<div class="alert-item alert-loss">
+                            <strong>⏳ អ្នកទិញជំពាក់យើង (${t.itemName} — ${lot.name || 'អ្នកទិញ #' + (idx + 1)})</strong>: មិនទាន់ទូទាត់ <strong>${formatMoneyRaw(fallbackDebt, curr)}</strong>${lot.payNote ? ' | Note: <em>' + lot.payNote + '</em>' : ''}
+                        </div>`;
+                    }
+                });
+
+                if (rawDiff !== null) {
+                    if (profitOnly > 0) {
+                        html += `<div class="alert-item alert-profit">
+                            <strong>📦 ${t.itemName}</strong>: ទិញ ${stats.totalBought} | ផ្ញើ ${stats.sentQty} | សល់ <strong>${stats.remainingQty}</strong> — <strong>ចំណេញ +${formatMoneyRaw(profitOnly, curr)}</strong> (ចូលទៅក្នុង <strong>ចំណូល</strong>)។
+                        </div>`;
+                    } else {
+                        html += `<div class="alert-item alert-stock">
+                            <strong>📦 ${t.itemName}</strong>: ទិញ ${stats.totalBought} | ផ្ញើ ${stats.sentQty} | សល់ <strong>${stats.remainingQty}</strong> — មិនមានប្រាក់ចំណេញចូលចំណូលទេ។
+                        </div>`;
+                    }
+                } else {
+                    html += `<div class="alert-item alert-stock">
+                        <strong>📦 ${t.itemName}</strong>: ទិញចូល ${stats.totalBought} | មិនទាន់ផ្ញើចេញទេ (នៅសល់ ${stats.remainingQty}${stats.packingQty > 0 ? `, កំពុងវេចខ្ចប់ ${stats.packingQty}` : ''})។
+                    </div>`;
+                }
+                return;
+            }
+
+            const buyerInfo = t.buyerName ? ` (អ្នកទិញ៖ ${t.buyerName}${t.buyerPhone ? ' / ' + t.buyerPhone : ''})` : '';
+            const carLabel = `${t.itemName}${specText ? ' [' + specText + ']' : ''}`;
+
+            if (rawDiff === null) {
+                html += `<div class="alert-item alert-stock">
+                    <strong>🚗 ${carLabel}</strong>: កំពុងស្ថិតក្នុងស្តុក (ទិញថ្ងៃ ${t.buyDate || t.date || '-'}) — ថ្លៃដើម ${formatMoneyRaw(totalCost, curr)} (ត្រូវលក់លើសពី ${formatMoneyRaw(totalCost, curr)} ទើបចំណេញ)។
+                </div>`;
+            } else if (profitOnly > 0) {
+                html += `<div class="alert-item alert-profit">
+                    <strong>🚗 ${carLabel}</strong>: លក់ចេញថ្ងៃ ${t.sellDate || '-'}${buyerInfo} — <strong>ចំណេញ +${formatMoneyRaw(profitOnly, curr)}</strong> (ចូលទៅក្នុង <strong>ចំណូល</strong>)។
+                </div>`;
+            } else {
+                html += `<div class="alert-item alert-stock">
+                    <strong>🚗 ${carLabel}</strong>: លក់ចេញថ្ងៃ ${t.sellDate || '-'}${buyerInfo} — មិនមានប្រាក់ចំណេញចូលចំណូលទេ។
+                </div>`;
+            }
+        });
+        box.innerHTML = html;
+    }
+
+    function loadTradesFromFirestore() {
+        const user = auth.currentUser;
+        if (!user || currentRole !== "admin") return;
+
+        return db.collection('trades').where('userId', '==', user.uid).get().then((snapshot) => {
+            trades = [];
+            snapshot.forEach((doc) => {
+                trades.push({ id: doc.id, ...doc.data() });
+            });
+            populateSavedTradeItemsDropdown();
+            renderTrades();
+            if (document.getElementById('tradeAlertPanel').style.display === 'block') {
+                buildTradeAlerts();
+            }
+        }).catch((err) => {
+            console.error('Error loading trades:', err);
+        });
+    }
+
+    async function syncTradeToDailyTransactions(tradeId, tradeData, userId) {
+        const autoDocId = `trade_${tradeId}`;
+        const category = tradeData.category || 'car';
+        const curr = tradeData.currency || 'USD';
+        const reportDate = tradeData.sellDate || tradeData.buyDate || tradeData.date || todayStr;
+        const profitOnly = getTradeProfitOnly(tradeData);
+
+        if (profitOnly === null || profitOnly <= 0) {
+            await db.collection('transactions').doc(autoDocId).delete().catch(() => {});
+            return;
+        }
+
+        let txDesc = '';
+        if (category === 'item') {
+            const stats = computeItemStockStats(tradeData.quantity, tradeData.buyerLots);
+            const sentNames = (tradeData.buyerLots || [])
+                .filter(l => l.status === 'sent' && l.name)
+                .map(l => `${l.name} (${l.qty})`)
+                .join(', ');
+            const buyerTag = sentNames ? ` [ផ្ញើទៅ: ${sentNames}]` : '';
+            txDesc = `ចំណេញលក់ទំនិញ៖ ${tradeData.itemName} (ផ្ញើ ${stats.sentQty}/${stats.totalBought}, សល់ ${stats.remainingQty})${buyerTag}${tradeData.note ? ' - ' + tradeData.note : ''}`;
+        } else {
+            const specText = [tradeData.carBrand, tradeData.carPlate].filter(Boolean).join(' / ');
+            const specTag = specText ? ` (${specText})` : '';
+            const buyerTag = tradeData.buyerName ? ` [អ្នកទិញ: ${tradeData.buyerName}]` : '';
+            txDesc = `ចំណេញលក់ឡាន៖ ${tradeData.itemName}${specTag}${buyerTag}${tradeData.note ? ' - ' + tradeData.note : ''}`;
+        }
+
+        await db.collection('transactions').doc(autoDocId).set({
+            userId,
+            ownerRole: "admin",
+            date: reportDate,
+            type: 'income',
+            description: txDesc,
+            amount: profitOnly,
+            currency: curr,
+            autoLinked: true,
+            sourceTradeId: tradeId
+        });
+    }
+
+    async function saveTradeItem() {
+        const user = auth.currentUser;
+        if (!user || currentRole !== "admin") return;
+
+        const category = document.getElementById('tradeCategory').value;
+        const buyDate = document.getElementById('tradeBuyDate').value;
+        const sellDate = document.getElementById('tradeSellDate').value;
+        const currency = document.getElementById('tradeCurrency').value;
+        const itemName = document.getElementById('tradeItemName').value.trim();
+        const quantity = (category === 'item') ? (Math.max(1, parseInt(document.getElementById('itemQty').value) || 1)) : 1;
+        const buyPrice = parseFloat(document.getElementById('buyPrice').value) || 0;
+        const repairCost = parseFloat(document.getElementById('repairCost').value) || 0;
+        const note = document.getElementById('tradeNote').value.trim();
+
+        const dueTotal = (buyPrice + repairCost) * quantity;
+        const supplierPayStatus = document.getElementById('supplierPayStatus').value || 'unpaid';
+        const rawPayAmt = parseFloat(document.getElementById('supplierPayAmount').value);
+        const supplierPayAmount = isNaN(rawPayAmt) ? dueTotal : Math.max(0, rawPayAmt);
+
+        let carPlate = '';
+        let carBrand = '';
+        let buyerName = '';
+        let buyerPhone = '';
+        let buyerLocation = '';
+        let buyerLots = [];
+        let sellPrice = parseFloat(document.getElementById('sellPrice').value) || 0;
+        let invoiceImage = currentInvoiceBase64 || '';
+        let buyerIdImage = currentIdCardBase64 || '';
+
+        if (category === 'car') {
+            carPlate = (document.getElementById('carPlateNumber').value.trim() || document.getElementById('buyerCarPlate').value.trim());
+            carBrand = (document.getElementById('carBrand').value.trim() || document.getElementById('buyerCarBrand').value.trim());
+            buyerName = document.getElementById('carBuyerName').value.trim();
+            buyerPhone = document.getElementById('carBuyerPhone').value.trim();
+        } else {
+            buyerLots = collectBuyerLotsFromForm().filter(l => l.name || l.phone || l.location || l.unitSellPrice > 0 || l.status === 'sent' || l.debtAmount > 0 || l.payNote);
+            const stats = computeItemStockStats(quantity, buyerLots);
+            if (stats.remainingQty < 0) {
+                alert(`ចំនួនដែលបានផ្ញើទៅដៃអតិថិជន (${stats.sentQty}) លើសពីចំនួនទិញចូលស្តុក (${stats.totalBought})! សូមពិនិត្យចំនួនឡើងវិញ។`);
+                return;
+            }
+            const firstLot = buyerLots[0] || {};
+            buyerName = firstLot.name || '';
+            buyerPhone = firstLot.phone || '';
+            buyerLocation = firstLot.location || '';
+            sellPrice = stats.sentQty > 0 ? (stats.sentRevenue / stats.sentQty) : 0;
+            invoiceImage = '';
+            buyerIdImage = '';
+        }
+
+        if (!buyDate || !itemName || buyPrice <= 0) {
+            alert('សូមបញ្ចូលថ្ងៃទិញចូល ឈ្មោះឡាន/ទំនិញ និងតម្លៃទិញចូលឱ្យបានត្រឹមត្រូវ!');
+            return;
+        }
+
+        const existingItem = editingTradeId ? trades.find(t => t.id === editingTradeId) : null;
+        const existingLogs = existingItem && Array.isArray(existingItem.repairLogs) ? existingItem.repairLogs : [];
+
+        const hasSentOrSold = (category === 'item')
+            ? computeItemStockStats(quantity, buyerLots).sentQty > 0
+            : sellPrice > 0;
+
+        const tradeData = {
+            userId: user.uid,
+            category,
+            date: buyDate,
+            buyDate,
+            sellDate: hasSentOrSold ? (sellDate || todayStr) : '',
+            currency,
+            itemName,
+            carPlate,
+            carBrand,
+            quantity,
+            buyPrice,
+            repairCost,
+            repairLogs: existingLogs,
+            supplierPayStatus,
+            supplierPayAmount,
+            sellPrice,
+            buyerName,
+            buyerPhone,
+            buyerLocation,
+            buyerLots,
+            invoiceImage,
+            buyerIdImage,
+            note
+        };
+
+        try {
+            let docId = editingTradeId;
+            if (editingTradeId) {
+                await db.collection('trades').doc(editingTradeId).set(tradeData);
+                editingTradeId = null;
+                document.getElementById('tradeSaveBtn').innerText = 'រក្សាទុកទិន្នន័យទិញ-លក់';
+            } else {
+                const ref = await db.collection('trades').add(tradeData);
+                docId = ref.id;
+            }
+
+            await syncTradeToDailyTransactions(docId, tradeData, user.uid);
+            clearTradeForm();
+            loadTradesFromFirestore();
+            loadTransactionsFromFirestore();
+        } catch (err) {
+            console.error('Trade save error:', err);
+            alert('មានបញ្ហាក្នុងការរក្សាទុកទិន្នន័យទិញ-លក់ (ប្រសិនបើរូបភាពធំពេក សូមជ្រើសរូបភាពតូចជាងមុន)។');
+        }
+    }
+
+    function clearTradeForm() {
+        showAllBuyerLotsMode = false;
+        document.getElementById('savedTradeItemSelect').value = '';
+        document.getElementById('openSelectedItemModalBtn').style.display = 'none';
+        document.getElementById('tradeItemName').value = '';
+        document.getElementById('carPlateNumber').value = '';
+        document.getElementById('carBrand').value = '';
+        document.getElementById('buyerCarPlate').value = '';
+        document.getElementById('buyerCarBrand').value = '';
+        document.getElementById('tradeSellDate').value = '';
+        document.getElementById('itemQty').value = '1';
+        document.getElementById('buyPrice').value = '';
+        document.getElementById('repairCost').value = '';
+        document.getElementById('sellPrice').value = '';
+        document.getElementById('tradeNote').value = '';
+        document.getElementById('supplierPayStatus').value = 'unpaid';
+        document.getElementById('supplierPayAmount').value = '';
+        document.getElementById('carBuyerName').value = '';
+        document.getElementById('carBuyerPhone').value = '';
+        document.getElementById('carInvoiceFile').value = '';
+        document.getElementById('carBuyerIdFile').value = '';
+
+        document.getElementById('buyerLotsContainer').innerHTML = '';
+        const itemInner = document.getElementById('itemBuyerInnerContent');
+        if (itemInner) itemInner.style.display = 'none';
+
+        currentInvoiceBase64 = '';
+        currentIdCardBase64 = '';
+        document.getElementById('invoicePreviewImg').style.display = 'none';
+        document.getElementById('idCardPreviewImg').style.display = 'none';
+        updateStockAndProfitUI();
+    }
+
+    function showAllTradeMonths() {
+        document.getElementById('tradeFilterMonth').value = '';
+        renderTrades();
+    }
+
+    function openDotsMenu(event, tradeId) {
+        event.stopPropagation();
+        activeDotsTradeId = tradeId;
+        const menu = document.getElementById('floatingDotsMenu');
+        const rect = event.currentTarget.getBoundingClientRect();
+
+        document.getElementById('menuViewCarInfoBtn').onclick = () => {
+            menu.style.display = 'none';
+            openCarInfoModal(tradeId, false);
+        };
+        document.getElementById('menuSaveCarPdfBtn').onclick = () => {
+            menu.style.display = 'none';
+            openCarInfoModal(tradeId, true);
+        };
+        document.getElementById('menuEditCarBtn').onclick = () => {
+            menu.style.display = 'none';
+            editTradeItem(tradeId, true);
+        };
+
+        menu.style.display = 'block';
+        const top = Math.min(rect.bottom + 4, window.innerHeight - 150);
+        const left = Math.min(rect.left - 150, window.innerWidth - 225);
+        menu.style.top = `${Math.max(10, top)}px`;
+        menu.style.left = `${Math.max(10, left)}px`;
+    }
+
+    function viewFullImage(src, title) {
+        document.getElementById('carInfoModalContent').innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #e2e8f0; padding-bottom:10px;">
+                <h3 style="margin:0; border:none;">${title}</h3>
+                <button onclick="closeCarModal()" style="background:#f1f5f9; border:none; border-radius:8px; padding:6px 10px; cursor:pointer; font-weight:700;">✕</button>
+            </div>
+            <div style="text-align:center; margin-top:14px;">
+                <img src="${src}" style="max-width:100%; max-height:70vh; border-radius:12px; border:1px solid #cbd5e1;">
+            </div>
+        `;
+        document.getElementById('carInfoModal').style.display = 'flex';
+    }
+
+    function openCarInfoModal(tradeId, autoPdf) {
+        const item = trades.find(t => t.id === tradeId);
+        if (!item) return;
+
+        const curr = item.currency || 'USD';
+        const isItem = item.category === 'item';
+        const stats = isItem ? computeItemStockStats(item.quantity, item.buyerLots) : null;
+        const unitCost = getTradeUnitCost(item);
+        const totalCost = getTradeTotalCost(item);
+        const totalSell = getTradeTotalSell(item);
+        const profitOnly = getTradeProfitOnly(item);
+        const rawDiff = getTradeRawDiff(item);
+        const logs = Array.isArray(item.repairLogs) ? item.repairLogs : [];
+        const payStatus = item.supplierPayStatus || 'unpaid';
+        const payAmt = item.supplierPayAmount !== undefined ? Number(item.supplierPayAmount) : totalCost;
+
+        let logsRows = '';
+        if (logs.length > 0) {
+            logsRows = logs.map((r, idx) => `
+                <tr>
+                    <td>${r.date || '-'}</td>
+                    <td><strong>${r.title}</strong>${r.note ? `<div style="font-size:11px; color:#64748b;">កំណត់ចំណាំ៖ ${r.note}</div>` : ''}</td>
+                    <td style="text-align:right; font-weight:700;">${formatMoneyRaw(r.cost || 0, curr)}</td>
+                    <td style="text-align:right;"><button type="button" class="mini-del-btn" onclick="deleteCarRepairEntryInModal('${item.id}', ${idx})">លុប</button></td>
+                </tr>
+            `).join('');
+        } else {
+            logsRows = `<tr><td colspan="4" style="text-align:center; color:#64748b;">មិនទាន់មានមុខជួសជុលបន្ថែមទេ (ថ្លៃជួសជុល៖ ${formatMoneyRaw(Number(item.repairCost) || 0, curr)})</td></tr>`;
+        }
+
+        let lotsHtml = '';
+        if (isItem && Array.isArray(item.buyerLots) && item.buyerLots.length > 0) {
+            lotsHtml = `<div style="margin-top:10px; font-weight:700; color:#6d28d9;">បញ្ជីអ្នកទិញ / ឡូតិ៍ (Lots)៖</div>` +
+                item.buyerLots.map((l, idx) => {
+                    const stBadge = l.status === 'sent'
+                        ? '<span class="badge badge-sent">✅ បានផ្ញើទៅដល់ដៃអតិថិជន (កាត់ស្តុក)</span>'
+                        : '<span class="badge badge-packing">📦 កំពុងវេចខ្ចប់ (មិនទាន់កាត់ស្តុក)</span>';
+                    const pBadge = l.payStatus === 'paid'
+                        ? '<span class="badge badge-paid">✅ ទូទាត់រួច</span>'
+                        : `<span class="badge badge-unpaid">⏳ មិនទាន់ទូទាត់ (ជំពាក់យើង ${formatMoneyRaw(l.debtAmount || ((l.qty || 0) * (l.unitSellPrice || 0)), curr)})</span>`;
+                    return `<div style="background:#faf5ff; border:1px solid #e9d5ff; border-radius:10px; padding:8px 10px; margin-top:6px; font-size:13px;">
+                        <strong>#${idx + 1} ${l.name || 'មិនមានឈ្មោះ'}</strong> ${stBadge} ${pBadge}<br>
+                        ទូរសព្ទ៖ ${l.phone || '-'} | ទីតាំង៖ ${l.location || '-'} | ចំនួន៖ <strong>${l.qty || 0}</strong> | តម្លៃលក់/១៖ ${formatMoneyRaw(l.unitSellPrice || 0, curr)}
+                        ${l.payNote ? `<div style="color:#b45309; font-weight:600; margin-top:2px;">Note ជំពាក់/ទូទាត់៖ ${l.payNote}</div>` : ''}
+                    </div>`;
+                }).join('');
+        }
+
+        let profitText = 'មិនទាន់លក់' + (!isItem ? ' (ត្រូវលក់លើសពី ' + formatMoneyRaw(unitCost, curr) + ' ទើបចំណេញ)' : '');
+        if (rawDiff !== null) {
+            profitText = profitOnly > 0
+                ? `ចំណេញ +${formatMoneyRaw(profitOnly, curr)} (ដាក់ទៅជា ចំណូល)`
+                : `មិនចំណេញ (លក់ក្រោមថ្លៃដើម ${formatMoneyRaw(unitCost, curr)}/១)`;
+        }
+
+        const payStatusText = payStatus === 'paid'
+            ? `<span class="badge badge-paid">✅ ទូទាត់រួច</span> (${formatMoneyRaw(payAmt, curr)})`
+            : `<span class="badge badge-unpaid">⏳ ជំពាក់អ្នកលក់</span> (${formatMoneyRaw(payAmt, curr)} / ថ្លៃដើម ${formatMoneyRaw(totalCost, curr)})`;
+
+        const docsHtml = (item.invoiceImage || item.buyerIdImage) ? `
+            <div style="margin-top:12px; display:flex; gap:16px; flex-wrap:wrap;">
+                ${item.invoiceImage ? `<div><div style="font-size:12px; font-weight:700;">វិក្កយបត្រលក់ឡាន៖</div><img src="${item.invoiceImage}" style="max-width:220px; border-radius:10px; border:1px solid #cbd5e1; margin-top:4px;"></div>` : ''}
+                ${item.buyerIdImage ? `<div><div style="font-size:12px; font-weight:700;">អត្តសញ្ញាណប័ណ្ណអ្នកទិញ៖</div><img src="${item.buyerIdImage}" style="max-width:220px; border-radius:10px; border:1px solid #cbd5e1; margin-top:4px;"></div>` : ''}
+            </div>
+        ` : '';
+
+        const repairSectionHtml = !isItem ? `
+            <div class="modal-repair-box">
+                <div style="font-weight:700; color:#0369a1; margin-bottom:8px; font-size:14.5px;">
+                    🔧 របាយការណ៍ជួសជុលឡាន (ថ្លៃជួសជុលសរុប៖ ${formatMoneyRaw(getEffectiveRepairCost(item), curr)})
+                </div>
+                <div style="background:#ffffff; padding:10px; border-radius:10px; border:1px solid #bae6fd; margin-bottom:10px;">
+                    <div class="row-3">
+                        <div class="form-group" style="margin-bottom:8px;">
+                            <label>ថ្ងៃជួសជុល៖</label>
+                            <input type="date" id="modalRepairDate" value="${todayStr}">
+                        </div>
+                        <div class="form-group" style="margin-bottom:8px;">
+                            <label>មុខជួសជុល៖</label>
+                            <input type="text" id="modalRepairTitle" placeholder="ឧ. បាញ់កាង, ដូរកង់">
+                        </div>
+                        <div class="form-group" style="margin-bottom:8px;">
+                            <label>តម្លៃជួសជុល៖</label>
+                            <input type="number" id="modalRepairCost" step="any" placeholder="0">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom:8px;">
+                        <label>កំណត់ចំណាំជួសជុល៖</label>
+                        <input type="text" id="modalRepairNote" placeholder="សេវរក្សាទុកបន្តបានរហូត...">
+                    </div>
+                    <button type="button" class="action-btn repair-save-btn" style="margin-top:0; padding:8px; font-size:14px;" onclick="addCarRepairEntryInModal('${item.id}')">
+                        ➕ បន្ថែមមុខជួសជុលឡាននេះ
+                    </button>
+                </div>
+                <table style="margin-top:6px;">
+                    <thead>
+                        <tr><th>ថ្ងៃ</th><th>មុខជួសជុល / កំណត់ចំណាំ</th><th style="text-align:right;">តម្លៃ</th><th></th></tr>
+                    </thead>
+                    <tbody>${logsRows}</tbody>
+                </table>
+            </div>
+        ` : '';
+
+        const stockSummaryHtml = isItem
+            ? `<div><strong>ស្តុក៖</strong> ទិញចូល ${stats.totalBought} | បានផ្ញើចេញ ${stats.sentQty} | កំពុងវេចខ្ចប់ ${stats.packingQty} | <strong>នៅសល់ ${stats.remainingQty}</strong></div>`
+            : `<div><strong>ផ្លាកលេខឡាន៖</strong> ${item.carPlate || '-'} | <strong>ម៉ាកឡាន៖</strong> ${item.carBrand || '-'}</div>
+               <div><strong>អ្នកទិញ៖</strong> ${item.buyerName || '-'} | <strong>លេខទូរសព្ទ៖</strong> ${item.buyerPhone || '-'}</div>`;
+
+        window.__currentModalTradeItem = item;
+
+        document.getElementById('carInfoModalContent').innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #e2e8f0; padding-bottom:10px;">
+                <h3 style="margin:0; border:none;">📋 ព័ត៌មានលម្អិត៖ ${item.itemName} ${isItem ? `(សល់: ${stats.remainingQty})` : ''}</h3>
+                <button onclick="closeCarModal()" style="background:#f1f5f9; border:none; border-radius:8px; padding:6px 10px; cursor:pointer; font-weight:700;">✕</button>
+            </div>
+            <div style="margin-top:12px; font-size:14px; line-height:1.7;">
+                <div><strong>ថ្ងៃទិញចូល៖</strong> ${item.buyDate || item.date || '-'} | <strong>ថ្ងៃលក់ចេញ៖</strong> ${item.sellDate || '-'}</div>
+                ${stockSummaryHtml}
+                <div><strong>កត់ទុកមើលអ្នកលក់៖</strong> ${payStatusText}</div>
+                <div><strong>ថ្លៃដើម/១ (លុយហោប៉ាវខ្លួនឯង)៖</strong> <span style="color:#b45309; font-weight:700;">${formatMoneyRaw(unitCost, curr)}</span> (សរុប៖ ${formatMoneyRaw(totalCost, curr)})</div>
+                <div><strong>តម្លៃលក់ចេញ (ផ្ញើរួច)៖</strong> ${totalSell > 0 ? formatMoneyRaw(totalSell, curr) : '-'}</div>
+                <div><strong>លទ្ធផល៖</strong> <strong>${profitText}</strong></div>
+                ${item.note ? `<div><strong>កំណត់ចំណាំ៖</strong> ${item.note}</div>` : ''}
+                ${lotsHtml}
+                ${docsHtml}
+            </div>
+            ${repairSectionHtml}
+            <div style="display:flex; gap:10px; margin-top:18px;">
+                <button class="secondary-btn print-btn" onclick="saveCarModalPdf(window.__currentModalTradeItem)">📄 Save ជា PDF</button>
+                <button class="secondary-btn" onclick="closeCarModal()">បិទ</button>
+            </div>
+        `;
+
+        document.getElementById('carInfoModal').style.display = 'flex';
+        if (autoPdf) {
+            saveCarModalPdf(item);
+        }
+    }
+
+    function closeCarModal() {
+        document.getElementById('carInfoModal').style.display = 'none';
+    }
+
+    function renderTrades() {
+        const list = document.getElementById('tradeList');
+        const selectedMonth = document.getElementById('tradeFilterMonth').value;
+        document.getElementById('tradeReportTitle').innerText = selectedMonth ? selectedMonth : 'គ្រប់ខែទាំងអស់';
+        list.innerHTML = '';
+
+        let costUSD = 0, costKHR = 0;
+        let profitOnlyUSD = 0, profitOnlyKHR = 0;
+        let debtUSD = 0, debtKHR = 0;
+
+        const filtered = selectedMonth
+            ? trades.filter(t => {
+                const d = t.sellDate || t.buyDate || t.date || '';
+                return d.startsWith(selectedMonth);
+            })
+            : trades;
+
+        filtered.sort((a, b) => (b.buyDate || b.date || '').localeCompare(a.buyDate || a.date || ''));
+
+        if (filtered.length === 0) {
+            list.innerHTML = '<tr class="empty-row"><td colspan="7">មិនទាន់មានទិន្នន័យទិញលក់ទេ។</td></tr>';
+        } else {
+            filtered.forEach((t) => {
+                const curr = t.currency || 'USD';
+                const isItem = t.category === 'item';
+                const stats = isItem ? computeItemStockStats(t.quantity, t.buyerLots) : null;
+                const unitCost = getTradeUnitCost(t);
+                const totalCost = getTradeTotalCost(t);
+                const totalSell = getTradeTotalSell(t);
+                const profitOnly = getTradeProfitOnly(t);
+                const rawDiff = getTradeRawDiff(t);
+
+                if (curr === 'KHR') {
+                    costKHR += totalCost;
+                    if (profitOnly !== null && profitOnly > 0) profitOnlyKHR += profitOnly;
+                } else {
+                    costUSD += totalCost;
+                    if (profitOnly !== null && profitOnly > 0) profitOnlyUSD += profitOnly;
+                }
+
+                const catBadge = isItem
+                    ? '<span class="badge badge-item">📦 ទំនិញ</span>'
+                    : '<span class="badge badge-car">🚗 ឡាន</span>';
+
+                const carSpecHtml = !isItem
+                    ? `<div style="font-size:11.5px; color:#334155; margin-top:2px;">
+                        ${t.carPlate ? `<span>ផ្លាកលេខ៖ <strong>${t.carPlate}</strong></span>` : ''}
+                        ${t.carBrand ? `<span>${t.carPlate ? ' | ' : ''}ម៉ាក៖ <strong>${t.carBrand}</strong></span>` : ''}
+                       </div>`
+                    : '';
+
+                let buyerCellHtml = '<span style="color:#94a3b8; font-size:12px;">-</span>';
+                let buyerPayCellHtml = '<span style="color:#94a3b8; font-size:12px;">-</span>';
+
+                if (isItem) {
+                    const lots = Array.isArray(t.buyerLots) ? t.buyerLots : [];
+                    if (lots.length > 0) {
+                        buyerCellHtml = lots.map((l) => {
+                            const stBadge = l.status === 'sent'
+                                ? '<span class="badge badge-sent">ផ្ញើរួច</span>'
+                                : '<span class="badge badge-packing">កំពុងវេចខ្ចប់</span>';
+                            return `<div style="font-size:11.5px; line-height:1.4; margin-bottom:5px; border-bottom:1px dashed #e2e8f0; padding-bottom:4px;">
+                                <strong>${l.name || '-'}</strong> (${l.qty || 0}) ${stBadge}
+                                ${l.phone ? `<br>📞 ${l.phone}` : ''}${l.location ? ` | 📍 ${l.location}` : ''}
+                            </div>`;
+                        }).join('');
+
+                        buyerPayCellHtml = lots.map((l) => {
+                            const isPaid = l.payStatus === 'paid';
+                            const calcDebt = (Number(l.debtAmount) > 0)
+                                ? Number(l.debtAmount)
+                                : ((Number(l.qty) || 0) * (Number(l.unitSellPrice) || 0));
+
+                            if (!isPaid && calcDebt > 0) {
+                                if (curr === 'KHR') debtKHR += calcDebt;
+                                else debtUSD += calcDebt;
+                            }
+
+                            const pBadge = isPaid
+                                ? '<span class="badge badge-paid">ទូទាត់រួច</span>'
+                                : `<span class="badge badge-unpaid">មិនទាន់ទូទាត់ (ជំពាក់៖ ${formatMoneyRaw(calcDebt, curr)})</span>`;
+
+                            return `<div style="font-size:11.5px; line-height:1.4; margin-bottom:5px; border-bottom:1px dashed #e2e8f0; padding-bottom:4px;">
+                                ${pBadge}
+                                ${l.payNote ? `<div style="color:#475569; margin-top:2px;">Note៖ ${l.payNote}</div>` : ''}
+                            </div>`;
+                        }).join('');
+                    }
+                } else {
+                    const parts = [];
+                    if (t.carPlate) parts.push(`ផ្លាកលេខ៖ <strong>${t.carPlate}</strong>`);
+                    if (t.carBrand) parts.push(`ម៉ាក៖ <strong>${t.carBrand}</strong>`);
+                    if (t.buyerName) parts.push(`អ្នកទិញ៖ <strong>${t.buyerName}</strong>`);
+                    if (t.buyerPhone) parts.push(`📞 ${t.buyerPhone}`);
+                    const imgs = [];
+                    if (t.invoiceImage) imgs.push(`<img src="${t.invoiceImage}" class="thumb-img" title="វិក្កយបត្រលក់ឡាន" onclick="viewFullImage('${t.invoiceImage}', 'វិក្កយបត្រលក់ឡាន — ${t.itemName}')">`);
+                    if (t.buyerIdImage) imgs.push(`<img src="${t.buyerIdImage}" class="thumb-img" title="អត្តសញ្ញាណប័ណ្ណអ្នកទិញ" onclick="viewFullImage('${t.buyerIdImage}', 'អត្តសញ្ញាណប័ណ្ណអ្នកទិញ — ${t.buyerName || t.itemName}')">`);
+                    if (parts.length > 0 || imgs.length > 0) {
+                        buyerCellHtml = `<div style="font-size:12px; line-height:1.45;">${parts.join('<br>')}${imgs.length ? `<div style="margin-top:4px; display:flex; gap:4px;">${imgs.join('')}</div>` : ''}</div>`;
+                    }
+
+                    const supStatus = t.supplierPayStatus || 'unpaid';
+                    const supAmt = t.supplierPayAmount !== undefined ? Number(t.supplierPayAmount) : totalCost;
+                    buyerPayCellHtml = supStatus === 'paid'
+                        ? `<span class="badge badge-paid">អ្នកលក់៖ ទូទាត់រួច</span><div style="font-size:11px; color:#15803d;">${formatMoneyRaw(supAmt, curr)}</div>`
+                        : `<span class="badge badge-unpaid">ជំពាក់អ្នកលក់</span><div style="font-size:11px; color:#b91c1c; font-weight:700;">${formatMoneyRaw(supAmt, curr)}</div>`;
+                }
+
+                let resultHtml = '<span class="badge badge-stock">ក្នុងស្តុក</span>';
+                if (rawDiff !== null) {
+                    if (profitOnly > 0) {
+                        resultHtml = `<span style="color:#059669; font-weight:700;">ចំណេញ +${formatMoneyRaw(profitOnly, curr)}</span>`;
+                    } else {
+                        resultHtml = `<span style="color:#64748b; font-weight:700;">មិនចំណេញ (${formatMoneyRaw(rawDiff, curr)})</span>`;
+                    }
+                } else if (isItem && stats.packingQty > 0) {
+                    resultHtml = '<span class="badge badge-packing">កំពុងវេចខ្ចប់</span>';
+                }
+
+                const targetSellInfo = (rawDiff === null && !isItem)
+                    ? `<div style="font-size:11px; color:#5b21b6; font-weight:600;">ត្រូវលក់លើស ${formatMoneyRaw(unitCost, curr)} ទើបចំណេញ</div>`
+                    : '';
+
+                const stockBadgeHtml = isItem
+                    ? `<span class="badge badge-auto">ទិញ ${stats.totalBought} | ផ្ញើ ${stats.sentQty} | សល់ <strong>${stats.remainingQty}</strong></span>`
+                    : '';
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${catBadge}</td>
+                    <td>
+                        <strong>${t.itemName}</strong> ${stockBadgeHtml}
+                        ${carSpecHtml}
+                        <div style="font-size:11px; color:#64748b;">ទិញ៖ ${t.buyDate || t.date || '-'}${t.sellDate ? ' | ផ្ញើ៖ ' + t.sellDate : ''}</div>
+                        ${t.note ? `<div style="font-size:11px; color:#475569;">Note: ${t.note}</div>` : ''}
+                    </td>
+                    <td>${buyerCellHtml}</td>
+                    <td>${buyerPayCellHtml}</td>
+                    <td>
+                        <div><strong>ដើម/១៖ ${formatMoneyRaw(unitCost, curr)}</strong></div>
+                        <div style="font-size:11px; color:#64748b;">ថ្លៃដើមសរុប៖ ${formatMoneyRaw(totalCost, curr)}</div>
+                        <div style="font-size:11.5px; color:#059669; margin-top:2px;">លក់ចេញ៖ ${totalSell > 0 ? `<strong>${formatMoneyRaw(totalSell, curr)}</strong>` : '-'}</div>
+                        ${targetSellInfo}
+                    </td>
+                    <td>${resultHtml}</td>
+                    <td>
+                        <div class="btn-action-group">
+                            ${!isItem ? `<button type="button" class="dots-btn" title="ជម្រើសឡាន" onclick="openDotsMenu(event, '${t.id}')">⋮</button>` : `<button class="edit-btn" onclick="editTradeItem('${t.id}', true)">កែ/ផ្ញើ</button>`}
+                            <button class="delete-btn" onclick="deleteTradeItem('${t.id}')">លុប</button>
+                        </div>
+                    </td>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        document.getElementById('tradeTotalCostUSD').innerText = costUSD.toFixed(2);
+        document.getElementById('tradeTotalCostKHR').innerText = costKHR.toLocaleString('en-US');
+        document.getElementById('tradeTotalProfitOnlyUSD').innerText = profitOnlyUSD.toFixed(2);
+        document.getElementById('tradeTotalProfitOnlyKHR').innerText = profitOnlyKHR.toLocaleString('en-US');
+        document.getElementById('tradeTotalDebtUSD').innerText = debtUSD.toFixed(2);
+        document.getElementById('tradeTotalDebtKHR').innerText = debtKHR.toLocaleString('en-US');
+    }
+
+    function editTradeItem(id, shouldScroll = true) {
+        const item = trades.find(t => t.id === id);
+        if (!item) return;
+
+        editingTradeId = id;
+        showAllBuyerLotsMode = false;
+        const cat = item.category || 'car';
+        document.getElementById('tradeCategory').value = cat;
+        handleTradeCategoryChange();
+
+        const savedSelect = document.getElementById('savedTradeItemSelect');
+        const openBtn = document.getElementById('openSelectedItemModalBtn');
+        if (savedSelect) savedSelect.value = id;
+        if (openBtn) openBtn.style.display = 'inline-block';
+
+        document.getElementById('tradeBuyDate').value = item.buyDate || item.date || todayStr;
+        document.getElementById('tradeSellDate').value = item.sellDate || todayStr;
+        document.getElementById('tradeCurrency').value = item.currency || 'USD';
+        document.getElementById('tradeItemName').value = item.itemName;
+        document.getElementById('carPlateNumber').value = item.carPlate || '';
+        document.getElementById('carBrand').value = item.carBrand || '';
+        document.getElementById('buyerCarPlate').value = item.carPlate || '';
+        document.getElementById('buyerCarBrand').value = item.carBrand || '';
+        document.getElementById('itemQty').value = item.quantity || 1;
+        document.getElementById('buyPrice').value = item.buyPrice;
+        document.getElementById('repairCost').value = (cat === 'car' ? getEffectiveRepairCost(item) : (item.repairCost || '')) || '';
+        document.getElementById('sellPrice').value = item.sellPrice || '';
+        document.getElementById('tradeNote').value = item.note || '';
+
+        document.getElementById('supplierPayStatus').value = item.supplierPayStatus || 'unpaid';
+        document.getElementById('supplierPayAmount').value = item.supplierPayAmount !== undefined ? item.supplierPayAmount : '';
+
+        if (cat === 'car') {
+            document.getElementById('carBuyerName').value = item.buyerName || '';
+            document.getElementById('carBuyerPhone').value = item.buyerPhone || '';
+            currentInvoiceBase64 = item.invoiceImage || '';
+            currentIdCardBase64 = item.buyerIdImage || '';
+            if (currentInvoiceBase64) {
+                const p = document.getElementById('invoicePreviewImg');
+                p.src = currentInvoiceBase64;
+                p.style.display = 'block';
+            }
+            if (currentIdCardBase64) {
+                const p = document.getElementById('idCardPreviewImg');
+                p.src = currentIdCardBase64;
+                p.style.display = 'block';
+            }
+        } else {
+            document.getElementById('buyerLotsContainer').innerHTML = '';
+            const lots = Array.isArray(item.buyerLots) && item.buyerLots.length > 0
+                ? item.buyerLots
+                : [];
+            if (lots.length > 0) {
+                const inner = document.getElementById('itemBuyerInnerContent');
+                if (inner) inner.style.display = 'block';
+                lots.forEach(l => addBuyerLotRow(l, true));
+            }
+        }
+
+        updateStockAndProfitUI();
+        document.getElementById('tradeSaveBtn').innerText = 'ធ្វើបច្ចុប្បន្នភាពទិន្នន័យទិញ-លក់';
+        if (shouldScroll) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    async function deleteTradeItem(id) {
+        if (!confirm('តើអ្នកពិតជាចង់លុបទិន្នន័យទិញលក់នេះមែនទេ?')) return;
+        const user = auth.currentUser;
+        try {
+            await db.collection('trades').doc(id).delete();
+            if (user) {
+                await db.collection('transactions').doc(`trade_${id}`).delete().catch(() => {});
+            }
+            loadTradesFromFirestore();
+            loadTransactionsFromFirestore();
+        } catch (err) {
+            console.error('Delete trade error:', err);
+        }
+    }
+</script>
+
+</body>
+</html>
